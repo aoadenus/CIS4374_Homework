@@ -1,18 +1,25 @@
-# Smart Parking Platform — Project Management Plan
+# Smart Parking Platform
 
-**Software Requirements Specification (SRS) and Project Management Plan**
+Software Requirements Specification (SRS) and Project Management Plan
 
 Project: Smart Parking Platform  
 Organization: $oftware ¢orp.  
 Course: CIS 4374 — Information Systems Project Management  
-Version: **2.0**  
-Date: 11.28.2026
+Version: 2.0  
+Date: 11.29.2026
 
 ## Executive Summary
 
-For this project, I planned a Smart Parking Platform where drivers could find parking, reserve it, pay, and enter and exit the garage. Operators would have a portal to manage their facilities, review occupancy and revenue, and handle issues with reservations and equipment. Both applications will use the same backend and connect to the external services needed to support these functions.
+For this project, I planned a Smart Parking Platform where drivers could find parking, reserve it, pay, and enter and exit the garage. 
 
-The proposed development period is 12 weeks, divided into six sprints. The project will use nine core team members, with an estimated 1,540 labor hours and $114,688 in proposed funding including contingency. This document brings together the requirements, schedule, backlog, risks, quality expectations, budget, team responsibilities and closure plan. It is a project management plan, not evidence that the software has been developed or tested.
+Operators would have a portal to manage their facilities, review occupancy and revenue, and handle issues with reservations and equipment. 
+
+Both applications will use the same backend and connect to the external services needed to support these functions.
+
+The proposed development period is 12 weeks, divided into six sprints. The project will use nine core team members, with an estimated 1,540 labor hours and $114,688 in proposed funding including contingency. This document brings together the requirements, schedule, backlog, risks, quality expectations, budget, team responsibilities and closure plan.
+
+![Smart Parking Platform mobile application and operator web portal](images/Gemini_Generated_Image_933xcn933xcn933x.jpg)
+<sub>**Figure 1.** Wireframe of the driver mobile application and operator web portal. </sub>
 
 ## Table of Contents
 
@@ -32,13 +39,17 @@ The proposed development period is 12 weeks, divided into six sprints. The proje
 
 ### 1.1 Purpose
 
-This document defines the requirements for the $oftware ¢orp. Smart Parking Platform. It describes the system's users, functional behavior, quality expectations, business rules, and use cases that will later assist us in our estimations, scheduling, design, and implementation. It also documents how I would manage the development project.
+This document defines the requirements for the $oftware ¢orp. Smart Parking Platform. It describes the system's users, functional behavior, quality expectations, business rules, and use cases that will assist in our estimations, scheduling, design, and implementation. It also documents how I would manage the development project.
 
 ### 1.2 Scope
 
-The Smart Parking Platform is a double sided parking management solution. The drivers use a mobile application to locate the participating parking facilities, view the availability and rates, reserve parking, make digital payments, receive direction to the facility, gain entry, manage sessions, and view receipts. Parking operators and administrators use a web portal to configure facilities, map the inventory, manage pricing, review reports, and override and manage access. The background processes include removing unused reservations and sending expiration alerts.
+The Smart Parking Platform is a double sided parking management solution. The drivers use a mobile application to find the participating parking facilities, view the availability and rates, reserve parking, make digital payments, receive direction to the facility, gain entry, manage sessions, and view receipts. Parking operators and administrators use a web portal to configure facilities, map the inventory, manage pricing, review reports, and override and manage access. 
 
-The platform will also handle cancellations, eligible refunds, overstays and confirmed vehicle exits. Both applications will use the same backend and database. The first release is planned for one participating garage. A separate driver-facing website is not included.
+The background processes include removing unused reservations and sending expiration alerts.
+
+The platform will also handle cancellations, refunds, overstays and confirmed vehicle exits. Both applications will use the same backend and database. 
+
+**The first release is planned for one participating garage.**
 
 ### Explicitly Out of Scope
 
@@ -49,34 +60,49 @@ The platform will also handle cancellations, eligible refunds, overstays and con
 
 ### 1.3 Brief Project Acquisition
 
-I would start with a garage operator or campus parking service and find out how they currently manage reservations, payments, and entry. Before presenting the project, I would check whether their equipment can connect to the platform and whether an existing service already meets their needs. This would help explain why a custom solution is worth considering.
+I would start with a garage operator or campus parking service and find out how they currently manage reservations, payments, and entry. 
 
-Alice would prepare the scope, 12-week schedule, and $114,688 funding proposal. The sponsor and garage owner would review the deliverables and acceptance requirements before signing an agreement. This is how I would approach a potential client. There is no confirmed agreement yet.
+Before presenting the project, I would check whether their equipment can connect to the platform and whether an existing service already meets their needs. 
+
+This would help explain why a custom solution is worth considering.
+
+Alice Morgan (Project Manager at $oftware ¢orp.) would prepare the scope, 12-week schedule, and $114,688 funding proposal. 
+
+The sponsor and garage owner would review the deliverables and acceptance requirements before signing an agreement. 
+
+**This is how I would approach a potential client.**
 
 ## 2. Overall Description
 
-Users: The finished Smart Parking Platform will have several different types of users. Including drivers, parking facility operators, attendants, finance personnel and system administrators.
+**Users:** The finished Smart Parking Platform will have several different types of users. Including drivers, parking facility operators, attendants, finance personnel and system administrators.
 
-System Environment: The Smart Parking Platform will use both a mobile and web-based environment.
+**System Environment:** The Smart Parking Platform will use both a mobile and web-based environment.
 
-Constraints: The system depends on several outside technologies. Users have to authenticate before they reach protected features, drivers need a supported mobile device, and location based features only work when GPS permissions are granted. Payments run on Stripe. Facilities that want real-time occupancy have to connect compatible sensors to the platform, and QR entry needs compatible scanners and gate hardware. The system also protects sensitive user, payment, and administrative data, and limits administrative features by role.
+**Constraints:** The system depends on several outside technologies. Users have to authenticate before they reach protected features, drivers need a supported mobile device, and location based features only work when GPS permissions are granted. Payments run on Stripe. 
+Facilities that want real-time occupancy have to connect compatible sensors to the platform, and QR entry needs compatible scanners and gate hardware. The system also protects sensitive data, and limits features by role.
 
-Assumptions: The Smart Parking Platform assumes that users have reliable internet access while using the application. It also assumes that parking facilities have internet-connected equipment that can communicate with the platform. Drivers are expected to provide account and vehicle information and allow location access when using location-based features. The system assumes that external services such as payment, mapping, messaging, and garage hardware systems are available when their features are needed. It is also assumed that parking operators will keep facility information, pricing rules, operating hours, and parking inventory configurations up to date.
+**Assumptions:** The Smart Parking Platform assumes that users have internet access while using the application. It also assumes that parking facilities have equipment that can communicate with the platform and are connected to the internet. Drivers are expected to provide account and vehicle information and allow location access when using location-based features. The system assumes that external services such as payment, mapping, messaging, and garage hardware systems are available when their features are needed. We also assumed that parking operators will keep facility information, pricing rules, operating hours, and parking inventory configurations up to date.
 
 ### 2.1 Project Constraints and Management Approach
 
 | Constraint | How it affects the project |
 |---|---|
 | Funding | Unlimited theoretical funding, however I still want to establish a reasonable budget and track changes to it. |
-| Time | The proposed development period is September 14–December 4, 2026, divided into six two-week sprints. |
+| Time | The development period is September 14–December 4, 2026, divided into six two-week sprints. |
 | External services | Stripe, mapping, notifications and compatible garage equipment need to communicate with the platform. |
-| Security and regulations | The platform must meet applicable security, privacy, accessibility and municipal requirements. The specific requirements depend on the selected facility. |
+| Security and regulations |The platform must meet security, privacy, accessibility requirements and applicable city laws.|
 
-I would use a hybrid approach. The scope, budget and schedule provide a baseline, while Scrum helps us organize and review the development work every two weeks. The fictional development schedule is separate from the academic work completed for this course.
+**Project Management Approach:**
+
+I would use a hybrid approach. The scope, budget and schedule provide a baseline, while Scrum helps us organize and review the development work every two weeks.
 
 ### 2.2 Requirements Elicitation
 
-I would start with the people who use the system and the people who manage it. I also need to understand the requirements of the services we are connecting to.
+Elicitation is the process of gathering requirements and information from stakeholders to understand what a system or project needs to accomplish.
+
+In order to gather requirements effectively, I would start with the people who use the system and the people who manage it. I also need to understand the requirements of the external services we are connecting to.
+
+**Below are the proposed elicitation methods, participants, and the information I would look for.**
 
 | Method | Participants | Information I would look for |
 |---|---|---|
@@ -86,34 +112,55 @@ I would start with the people who use the system and the people who manage it. I
 | Workshops | Stakeholders and development leads | Priorities, requirements and conflicting needs |
 | Document and technical review | City departments and external providers | Regulations, equipment compatibility and API requirements |
 
-These are proposed elicitation activities. I have not conducted interviews or collected survey results for this project. I used the project description and the existing platform requirements to establish the planning baseline.
+**Then I would use the following questions to confirm the requirements with the proposed Product Owners, who represent stakeholders and decide what the team should build and in which priority order.**
 
-| Question to confirm | Proposed owner |
-|---|---|
-| What happens if a garage cannot honor a reservation? | Product Owner and Isabel |
-| How do we verify entry and exit on the actual equipment? | Frank and operator |
-| Which cancellation, refund and overstay policies apply? | Operator and finance personnel |
-| How long should account, payment and audit records be kept? | Bob and Grace |
-| Which city rules, accessibility requirements and supported devices apply? | Grace and garage contacts |
-| What should happen when the garage or provider is offline? | Bob and integration leads |
+| Question to Confirm | Proposed Owners | Responsibility |
+|---|---|---|
+| What happens if a garage cannot honor a reservation? | Product Owner (Garage Representative), Isabel Clark (Payment Integration Team) | Establish how the reservation will be handled and when a refund should be issued. |
+| How do we verify entry and exit on the actual equipment? | Frank Ellis (Hardware & IoT Integration Specialist), Parking Facility Operator | Confirm equipment compatibility and how vehicle entry and exit will be recorded. |
+| Which cancellation, refund and overstay policies apply? | Product Owner, Finance Personnel, Isabel Clark (Payment Integration Team) | Establish the facility's policies and how charges and refunds will be processed. |
+| How long should account, payment and audit records be kept? | Bob Carter (Lead Solutions Architect), Grace Bennett (Quality Assurance & Testing Team) | Establish data retention, storage and security requirements. |
+| Which city rules, accessibility requirements and supported devices apply? | Grace Bennett (Quality Assurance & Testing Team), Dan Brooks (Mobile Application Team), Emma Wilson (Web Application Team), Parking Facility Operator | Review applicable regulations, accessibility requirements and device compatibility. |
+| What should happen when the garage or an external provider is offline? | Bob Carter (Lead Solutions Architect), Carol Reed (Backend/API Team), Henry Davis (Mapping & Location Services Team), Isabel Clark (Payment Integration Team), Frank Ellis (Hardware & IoT Integration Specialist) | Determine how the system will handle interruptions, recover information and resume normal operations. |
 
-I would record any changes with the Product Owner and update the requirements and backlog together. Appendix A connects the requirements to the work and proposed acceptance checks.
+I would document the answers to these questions and update the requirements and backlog accordingly. Some of these decisions could also affect our schedule, budget and risk register.
+
 
 ### 2.3 Web Application and User Access
 
+While the mobile application is primarily designed for drivers, the web application will be used to manage parking facilities and their day-to-day operations.
+
+The web application is divided into seven modules based on the responsibilities of the people who will use it.
+
 | Module | Responsibility |
 |---|---|
-| Operator Dashboard | Occupancy, available capacity, revenue and alerts |
-| Facility Management | Facility information, parking types, floors and sensor maps |
-| Pricing Management | Rates, pricing rules and cancellation or overstay policies |
-| Reservation Management | Reservations, check-ins, departures and exceptions |
-| Financial Management | Payments, refunds, reconciliation and reports |
-| Access and Equipment | Gate overrides, sensor status and occupancy discrepancies |
-| Administration | Employee accounts, permissions and audit records |
+| Operator Dashboard | View occupancy, available parking capacity, revenue and operational alerts. |
+| Facility Management | Manage facility information, parking types, floors and sensor maps. |
+| Pricing Management | Configure parking rates, pricing rules, and cancellation or overstay policies. |
+| Reservation Management | Manage reservations, check-ins, departures and reservation exceptions. |
+| Financial Management | Review payments, process eligible refunds, reconcile transactions and generate financial reports. |
+| Access and Equipment | Manage authorized gate overrides, monitor sensor status and review occupancy discrepancies. |
+| Administration | Manage employee accounts, permissions and audit records. |
 
-Not everyone using the web portal should have access to the same functions. Operators manage their facilities, attendants verify reservations and handle authorized gate exceptions, finance personnel review transactions and refunds, and system administrators manage roles and permissions. Garage owners can review approved business reports. Emma will lead the web application development.
+**User Access**
+
+Not every web portal user should have access to the same functions:
+
+- Parking operators manage their facilities, parking availability and pricing.
+- Attendants verify reservations and handle authorized gate exceptions.
+- Finance personnel review transactions, refunds and financial reports.
+- System administrators manage user roles, permissions and system access.
+- Garage owners review approved business and operational reports.
+
+Emma Wilson (Web Application Team Lead) will oversee development of the web portal and coordinate with the other teams to ensure that the information displayed by the applications matches the data processed by the backend.
 
 ### 2.4 High-Level System Architecture
+
+Although drivers and parking operators use different applications, both applications will communicate with the same backend and database.
+
+This shared architecture ensures that the information displayed to drivers matches what operators see. For example, when a driver reserves parking, the operator should be able to view that reservation and the available capacity should be updated accordingly.
+
+The diagram below shows how the platform components communicate.
 
 ```mermaid
 flowchart TD
@@ -126,79 +173,115 @@ flowchart TD
     B --> I[Compatible Sensors, Scanners and Gate Controllers]
 ```
 
-*Figure 1. Proposed system architecture.*
+<sub>**Figure 2.** High-level system architecture of the Smart Parking Platform.</sub>
 
-The backend maintains the reservation and transaction records. The mobile and web applications should not update occupancy separately. Bob will review the architecture while Carol handles the backend and the integration leads handle their respective services.
+Bob Carter (Lead Solutions Architect) will oversee the system architecture, while Carol Reed (Backend/API Team Lead) will lead backend development. The remaining development teams will be responsible for their respective applications and external service integrations.
 
-### Conceptual Operator Dashboard
 
-```text
-SMART PARKING PLATFORM | Operator Portal       Facility: Garage A
------------------------------------------------------------------
-Dashboard       | Occupied: 380 / 500      Empty spaces: 120
-Facilities      | Upcoming reservations: 84
-Pricing         | Daily revenue: $2,480
-Reservations    |-----------------------------------------------
-Finance         | Occupancy by floor | Operational alerts
-Equipment       | Floor 1: 92%       | Sensor status needs review
-Administration  | Floor 2: 78%       | Pending payment reconciliation
-                | Floor 3: 64%       |
-                | Floor 4: 70%       | Last verified update: [time]
-```
+### 2.5 Evaluation of Existing Software Solutions
 
-*Figure 2. Conceptual operator dashboard with fictional demonstration values. Empty physical spaces are not necessarily reservable capacity. This is a proposed interface, not developed software.*
+Before developing the Smart Parking Platform, I wanted to look at some of the parking solutions that are already available. A lot of these platforms offer similar features to what we are proposing.
 
-### 2.5 Evaluation of existing software solutions
+I wanted to understand what these platforms do well, some of their limitations and what we could consider doing differently with our platform.
 
-The providers' websites show several features that overlap with this project. What a garage can use depends on its equipment and the services it supports.
+| Existing Solution | Strengths | Limitations | Opportunity for Our Platform |
+|---|---|---|---|
+| [ParkMobile](https://parkmobile.io/parking-providers/integrations) | Digital payments, parking reservations, availability and gate integrations. | Available features depend on the garage and the integrations it supports. | Review equipment compatibility and how accurately parking availability can be tracked. |
+| [PayByPhone](https://support.paybyphone.com/hc/en-001/articles/44058151082641-Reservation-Parking-FAQs) | Mobile payments, parking reminders and parking session management. | Its reservation service requires drivers to make a new reservation if additional time is needed. | Allow drivers to extend an existing parking session when additional time and capacity are available. |
+| [SpotHero](https://spothero.com/faq) | Prepaid parking reservations and different ways of verifying garage entry. | A reservation does not physically hold an individual parking space. | Use reservation records and sensor information to keep track of available parking capacity. |
+| [ParkWhiz](https://help.parkwhiz.com/support/solutions/articles/60001010474-i-need-to-stay-longer-how-do-i-extend-my-parking-) | Prepaid reservations, parking passes and different ways drivers can enter the garage. | Not all locations allow extensions, and drivers may have to pay for additional parking time at the facility. | Allow drivers to extend sessions and handle additional charges through the application when permitted. |
+| [Passport](https://www.passportinc.com/product/platform/) | Parking payments, permits, enforcement and parking management tools. | Its broader focus includes municipal parking and enforcement, which are outside the scope of our project. | Focus on the day-to-day operations of the parking garage. |
 
-| Provider | Strengths | Limitations or questions I would review |
-|---|---|---|
-| ParkMobile | Parking availability, gated payments and access integrations | Confirm compatibility with the proposed garage and sensor inventory. |
-| PayByPhone | Mobile payments and eligible session extensions | Check the reservation, gate and reporting features available to the garage. |
-| SpotHero | Prepaid parking reservations and QR, attendant or plate validation | Check the operator's access to sensor and reconciliation workflows. |
-| ParkWhiz | Prepaid reservations and several pass validation methods | Review garage integration options and management controls. |
-| Passport | Mobile payments, gated parking, permitting and enforcement | Enforcement is outside our scope; compare the reservation and reporting functions. |
+**Opportunities for Differentiation**
 
-These are areas to investigate rather than confirmed missing features. Our proposed value is connecting reservations, payments, sensor telemetry, garage entry and exit, and operator reporting for a participating facility. I would also focus on what happens when a payment is uncertain, sensor information is outdated, or a gate does not open. We would need operator feedback and testing before claiming that our platform performs better than an existing service. The provider references are in Appendix B.
+From looking at these solutions, I noticed that a lot of the features we are proposing are already available. This includes finding parking, making reservations and paying digitally.
+
+For our platform, I would like to focus on connecting the entire parking process, from when the driver searches for parking to when they leave the garage.
+
+Some areas I would pay more attention to are:
+
+- Keeping parking availability accurate using reservation records and sensor information.
+- Handling unsuccessful payments, cancellations, refunds and overstays.
+- Giving parking operators the information and tools they need to manage their facilities.
+- Planning for situations where sensors, gate equipment or external services stop working.
+
+These are areas I would like to focus on when developing the platform. We would still need feedback from parking operators and actual testing to determine whether our solution offers an advantage over the existing platforms.
 
 ## 3. Functional Requirements
 
+The functional requirements describe what the Smart Parking Platform should be able to do. When putting together these requirements, I considered the different types of users, how they would interact with the mobile and web applications, and the processes that would need to take place in the background.
+
+These requirements will also assist us when developing our use cases, work breakdown structure, product backlog and acceptance tests.
+
 - FR1: The system shall allow drivers to create an account and save their basic vehicle information. Returning drivers shall be able to sign in and recover their account securely.
-- FR2: The system shall verify new driver account by sending a verification code through SMS.
+
+- FR2: The system shall verify each new driver account by sending a verification code through SMS.
+
 - FR3: The system shall allow drivers to use their current location to search for nearby parking facilities.
-- FR4: The system shall show drivers current parking availability, parking rates, operating hours, and available parking types for each facility.
+
+- FR4: The system shall show drivers current parking availability, parking rates, operating hours and available parking types for each facility.
+
 - FR5: The system shall allow drivers to reserve available parking for a selected arrival and departure time.
-- FR6: The system shall temporarily hold the selected parking availability during checkout so another driver cannot reserve the same availability at the same time.
+
+- FR6: The system shall temporarily hold the selected parking capacity during checkout to prevent overbooking.
+
 - FR7: The system shall allow drivers to make digital payments through Stripe using the supported payment methods.
-- FR8: The system shall generate a QR entry credential after a reservation has been successfully paid for.
+
+- FR8: The system shall generate a QR entry credential after payment and reservation availability have been confirmed.
+
 - FR9: The system shall provide directions to the selected parking facility through a supported mapping and location service.
+
 - FR10: The system shall allow drivers to check in at a parking facility by scanning their reservation QR code at the entrance.
+
 - FR11: The system shall update the reservation from Reserved to Checked-In after verified entry and update the facility's occupancy information.
-- FR12: The system shall allow drivers to extend a parking session when more time and parking capacity is available.
+
+- FR12: The system shall allow drivers to extend an active parking session when additional time and parking capacity are available and the facility permits extensions.
+
 - FR13: The system shall process any additional payment required when a driver extends a parking session.
-- FR14: The system shall allow drivers to view their previous parking sessions, transactions, and reservations.
+
+- FR14: The system shall allow drivers to view their previous parking sessions, transactions and reservations.
+
 - FR15: The system shall allow drivers to generate and download PDF receipts for previous parking transactions.
-- FR16: The system will allow parking operators to create, read, update and delete when needed, facility information such as capacity, parking types, operating hours, floors, and sensor maps.
+
+- FR16: The system shall allow parking operators to create, view, update and remove facility information when permitted. This includes parking capacity, parking types, operating hours, floors and sensor maps.
+
 - FR17: The system shall allow parking operators to create and manage dynamic pricing rules based on conditions such as demand and current occupancy.
-- FR18: The system shall allow operators and finance personnel to view and export garage occupancy and revenue reports.
-- FR19: The system shall allow authorized attendants to manually open a parking gate when a QR check-in process fails, or assist with an exit exception.
-- FR20: The system shall record gate overrides, including the employee, time, vehicle information, reason for the action, and outcome.
-- FR21: The system will allow administrators to modify user roles and permissions and suspend or revoke employee access using role based access.
-- FR22: The system shall make reservations automatically expire when the driver does not check in within the grace period and return that parking capacity to available inventory.
-- FR23: The system shall automatically warn drivers when an active parking session is approaching its expiration time and allow them to return to the app to extend the session when permitted.
+
+- FR18: The system shall allow authorized operators and finance personnel to view and export garage occupancy and revenue reports.
+
+- FR19: The system shall allow authorized attendants to manually open a parking gate when the QR check-in process fails or when there is an issue with vehicle departure.
+
+- FR20: The system shall record gate overrides, including the employee responsible, time, vehicle information, reason for the override and outcome.
+
+- FR21: The system shall allow administrators to manage user roles and permissions and suspend or revoke employee access using role-based access controls.
+
+- FR22: The system shall automatically expire reservations when drivers do not check in within the configured grace period and return the unused reserved capacity to the available inventory.
+
+- FR23: The system shall automatically notify drivers when their active parking session is approaching its expiration time and allow them to return to the application to extend their session when permitted.
+
 - FR24: The system shall allow drivers to cancel eligible reservations before checking in.
-- FR25: The system shall allow authorized operators to configure cancellation, refund, arrival grace period and overstay policies.
-- FR26: The system shall process eligible refunds through Stripe and record the refund status.
-- FR27: The system shall record and validate vehicle departures using supported facility equipment or an authorized verified exception.
-- FR28: The system shall close parking sessions and update occupancy after verified vehicle departure.
-- FR29: The system shall identify overstays and calculate additional charges based on the facility's published pricing policy.
-- FR30: The system shall reconcile failed, delayed, duplicated or uncertain payment transactions.
-- FR31: The system shall release abandoned checkout holds after the configured timeout and payment verification.
-- FR32: The system shall notify drivers of cancellations, refunds, overstays and completed sessions.
-- FR33: The system shall allow authorized personnel to reconcile discrepancies between physical occupancy and system records.
+
+- FR25: The system shall allow authorized parking operators to configure cancellation policies, refund policies, arrival grace periods and overstay policies.
+
+- FR26: The system shall process eligible refunds through Stripe and record the status of each refund.
+
+- FR27: The system shall record and verify vehicle departures through supported garage equipment or confirmation by an authorized employee.
+
+- FR28: The system shall close the parking session and update the facility's occupancy information after the vehicle's departure has been verified.
+
+- FR29: The system shall identify when a driver overstays their parking session and calculate any additional charges based on the facility's published pricing policy.
+
+- FR30: The system shall review and reconcile failed, delayed, duplicate or uncertain payment transactions.
+
+- FR31: The system shall release abandoned checkout holds after the configured timeout and once the payment status has been resolved.
+
+- FR32: The system shall notify drivers of cancellations, refunds, overstays and completed parking sessions.
+
+- FR33: The system shall allow authorized personnel to review and resolve discrepancies between the garage's physical occupancy and the occupancy recorded by the system.
 
 ### 3.1 Business Rules
+
+The business rules below define how the platform should handle reservations, payments, vehicle activity and operational exceptions. These rules help keep reservation capacity, physical occupancy and transaction records consistent across the mobile application, web portal and connected services.
 
 - The checkout hold is initially 10 minutes and the arrival grace period is 15 minutes. Both are configurable. An uncertain payment must be reconciled before retrying the charge or releasing the hold.
 - Users can sign in and recover their account securely. The authentication stories include these checks.

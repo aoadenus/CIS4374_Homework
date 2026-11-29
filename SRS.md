@@ -28,13 +28,6 @@ The proposed development period is 12 weeks, divided into six sprints. The proje
 10. [Team Governance and Stakeholder Management](#10-team-governance-and-stakeholder-management)
 11. [Project Closure Report](#11-project-closure-report)
 
-| Version | Date | Description |
-|---|---|---|
-| 1.8 | 11.19.2026 | Cumulative project planning baseline |
-| 2.0 | 11.28.2026 | Revised scope, lifecycle, development teams, estimates and planning controls |
-
----
-
 ## 1. Introduction
 
 ### 1.1 Purpose

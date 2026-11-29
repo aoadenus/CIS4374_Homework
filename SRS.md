@@ -5,7 +5,7 @@
 Project: Smart Parking Platform  
 Organization: $oftware ¢orp.  
 Course: CIS 4374 — Information Systems Project Management  
-Version: **2.0 — Planning Baseline (Review Copy)**  
+Version: **2.0**  
 Date: 11.28.2026
 
 ## Executive Summary

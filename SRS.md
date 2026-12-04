@@ -5,21 +5,21 @@ Software Requirements Specification (SRS) and Project Management Plan
 Project: Smart Parking Platform  
 Organization: $oftware ¢orp.  
 Course: CIS 4374 — Information Systems Project Management  
-Version: 2.0  
-Date: 11.29.2026
+Version: 2.0
+Date: December 3, 2026
 
 ## Executive Summary
 
-For this project, I planned a Smart Parking Platform where drivers could find parking, reserve it, pay, and enter and exit the garage. 
+For this project, I planned a Smart Parking Platform where drivers could find parking, reserve it, pay, and enter and exit the garage.
 
-Operators would have a portal to manage their facilities, review occupancy and revenue, and handle issues with reservations and equipment. 
+Operators would have a portal to manage their facilities, review occupancy and revenue, and handle issues with reservations and equipment.
 
-Both applications will use the same backend and connect to the external services needed to support these functions.
+Both applications will share the same backend and database and connect to services such as Stripe, mapping services and garage equipment.
 
-The proposed development period is 12 weeks, divided into six sprints. The project will use nine core team members, with an estimated 1,540 labor hours and $114,688 in proposed funding including contingency. This document brings together the requirements, schedule, backlog, risks, quality expectations, budget, team responsibilities and closure plan.
+The project is scheduled for 12 weeks, divided into six sprints, with a nine-person core team. The budget is $114,688, including contingency, across an estimated 1,540 labor hours. This document brings together the requirements, schedule, backlog, risks, quality expectations, budget, team responsibilities and closure plan.
 
-![Smart Parking Platform mobile application and operator web portal](images/Gemini_Generated_Image_933xcn933xcn933x.jpg)
-<sub>**Figure 1.** Wireframe of the driver mobile application and operator web portal. </sub>
+![Conceptual wireframe of the Smart Parking Platform mobile application and operator web portal](images/system_concept_wireframe.jpg)
+<sub>**Figure 1.** Conceptual wireframe of the driver mobile application and operator web portal.</sub>
 
 ## Table of Contents
 
@@ -34,20 +34,23 @@ The proposed development period is 12 weeks, divided into six sprints. The proje
 9. [Resource Allocation and Cost Management](#9-resource-allocation-and-cost-management)
 10. [Team Governance and Stakeholder Management](#10-team-governance-and-stakeholder-management)
 11. [Project Closure Report](#11-project-closure-report)
+- [Appendix A — Requirements Overview](#appendix-a--requirements-overview)
+- [Appendix B — References](#appendix-b--references)
+- [Appendix C — Supporting Project Postmortem](#appendix-c--supporting-project-postmortem)
 
 ## 1. Introduction
 
 ### 1.1 Purpose
 
-This document defines the requirements for the $oftware ¢orp. Smart Parking Platform. It describes the system's users, functional behavior, quality expectations, business rules, and use cases that will assist in our estimations, scheduling, design, and implementation. It also documents how I would manage the development project.
+This document defines the requirements for the $oftware ¢orp. Smart Parking Platform. It describes the system's users, functional behavior, quality expectations, business rules and use cases. I also explain how I would organize and manage its development.
 
 ### 1.2 Scope
 
-The Smart Parking Platform is a double sided parking management solution. The drivers use a mobile application to find the participating parking facilities, view the availability and rates, reserve parking, make digital payments, receive direction to the facility, gain entry, manage sessions, and view receipts. Parking operators and administrators use a web portal to configure facilities, map the inventory, manage pricing, review reports, and override and manage access. 
+The Smart Parking Platform is designed for both drivers and parking facility operators. Drivers use a mobile application to find participating facilities, view availability and rates, reserve parking, pay, get directions, enter the garage, manage sessions and view receipts. Operators and administrators use a web portal to configure facilities and inventory, manage pricing, review reports and control access.
 
-The background processes include removing unused reservations and sending expiration alerts.
+Some processes run automatically, such as expiring unused reservations and notifying drivers when their parking time is almost over.
 
-The platform will also handle cancellations, refunds, overstays and confirmed vehicle exits. Both applications will use the same backend and database. 
+The platform will also handle cancellations, refunds, overstays and confirmed vehicle exits. Both applications will use the same backend and database.
 
 **The first release is planned for one participating garage.**
 
@@ -60,28 +63,27 @@ The platform will also handle cancellations, refunds, overstays and confirmed ve
 
 ### 1.3 Brief Project Acquisition
 
-I would start with a garage operator or campus parking service and find out how they currently manage reservations, payments, and entry. 
+I would start with a garage operator or campus parking service and find out how they currently manage reservations, payments, and entry.
 
-Before presenting the project, I would check whether their equipment can connect to the platform and whether an existing service already meets their needs. 
+Before presenting the project, I would check whether their equipment can connect to the platform and whether an existing service already meets their needs.
 
 This would help explain why a custom solution is worth considering.
 
-Alice Morgan (Project Manager at $oftware ¢orp.) would prepare the scope, 12-week schedule, and $114,688 funding proposal. 
+Alice Morgan (Project Manager at $oftware ¢orp.) would prepare the scope, 12-week schedule, and $114,688 funding proposal.
 
-The sponsor and garage owner would review the deliverables and acceptance requirements before signing an agreement. 
+The sponsor and garage owner would review the deliverables and acceptance requirements before signing an agreement.
 
-**This is how I would approach a potential client.**
+With the project scope outlined, the next section describes the system and its users.
 
 ## 2. Overall Description
 
-**Users:** The finished Smart Parking Platform will have several different types of users. Including drivers, parking facility operators, attendants, finance personnel and system administrators.
+**Users:** The Smart Parking Platform will have several types of users, including drivers, parking facility operators, attendants, finance personnel and system administrators.
 
-**System Environment:** The Smart Parking Platform will use both a mobile and web-based environment.
+**System Environment:** Drivers will use a mobile application, while parking operators and other authorized employees will use a web application.
 
-**Constraints:** The system depends on several outside technologies. Users have to authenticate before they reach protected features, drivers need a supported mobile device, and location based features only work when GPS permissions are granted. Payments run on Stripe. 
-Facilities that want real-time occupancy have to connect compatible sensors to the platform, and QR entry needs compatible scanners and gate hardware. The system also protects sensitive data, and limits features by role.
+**Constraints:** The platform depends on outside services and compatible garage equipment. Users need an account to access protected features; drivers need a supported mobile device and must grant location permission to use location-based features. Payments use Stripe, while real-time occupancy and QR entry depend on compatible sensors, scanners and gate hardware.
 
-**Assumptions:** The Smart Parking Platform assumes that users have internet access while using the application. It also assumes that parking facilities have equipment that can communicate with the platform and are connected to the internet. Drivers are expected to provide account and vehicle information and allow location access when using location-based features. The system assumes that external services such as payment, mapping, messaging, and garage hardware systems are available when their features are needed. We also assumed that parking operators will keep facility information, pricing rules, operating hours, and parking inventory configurations up to date.
+**Assumptions:** Users have internet access when using the application. Operators keep facility information, pricing, hours and inventory current. The project also assumes that payment, mapping, messaging and garage equipment services are available when needed.
 
 ### 2.1 Project Constraints and Management Approach
 
@@ -90,17 +92,15 @@ Facilities that want real-time occupancy have to connect compatible sensors to t
 | Funding | Unlimited theoretical funding, however I still want to establish a reasonable budget and track changes to it. |
 | Time | The development period is September 14–December 4, 2026, divided into six two-week sprints. |
 | External services | Stripe, mapping, notifications and compatible garage equipment need to communicate with the platform. |
-| Security and regulations |The platform must meet security, privacy, accessibility requirements and applicable city laws.|
+| Security and regulations | The platform must meet security, privacy, accessibility requirements and applicable city laws. |
 
 **Project Management Approach:**
 
-I would use a hybrid approach. The scope, budget and schedule provide a baseline, while Scrum helps us organize and review the development work every two weeks.
+I would establish the scope, budget and schedule at the beginning of the project, then use Scrum to organize the development work and review progress every two weeks.
 
 ### 2.2 Requirements Elicitation
 
-Elicitation is the process of gathering requirements and information from stakeholders to understand what a system or project needs to accomplish.
-
-In order to gather requirements effectively, I would start with the people who use the system and the people who manage it. I also need to understand the requirements of the external services we are connecting to.
+Before finalizing the requirements, I would talk with the people who use and manage the system and review the needs of the external services we plan to connect.
 
 **Below are the proposed elicitation methods, participants, and the information I would look for.**
 
@@ -112,7 +112,7 @@ In order to gather requirements effectively, I would start with the people who u
 | Workshops | Stakeholders and development leads | Priorities, requirements and conflicting needs |
 | Document and technical review | City departments and external providers | Regulations, equipment compatibility and API requirements |
 
-**Then I would use the following questions to confirm the requirements with the proposed Product Owners, who represent stakeholders and decide what the team should build and in which priority order.**
+I would ask the following questions with a garage representative acting as Product Owner and other stakeholders. Their answers would help set the team's priorities.
 
 | Question to Confirm | Proposed Owners | Responsibility |
 |---|---|---|
@@ -123,8 +123,7 @@ In order to gather requirements effectively, I would start with the people who u
 | Which city rules, accessibility requirements and supported devices apply? | Grace Bennett (Quality Assurance & Testing Team), Dan Brooks (Mobile Application Team), Emma Wilson (Web Application Team), Parking Facility Operator | Review applicable regulations, accessibility requirements and device compatibility. |
 | What should happen when the garage or an external provider is offline? | Bob Carter (Lead Solutions Architect), Carol Reed (Backend/API Team), Henry Davis (Mapping & Location Services Team), Isabel Clark (Payment Integration Team), Frank Ellis (Hardware & IoT Integration Specialist) | Determine how the system will handle interruptions, recover information and resume normal operations. |
 
-I would document the answers to these questions and update the requirements and backlog accordingly. Some of these decisions could also affect our schedule, budget and risk register.
-
+I would use the answers to update our requirements and backlog. Some decisions could also affect the schedule, budget and risk register.
 
 ### 2.3 Web Application and User Access
 
@@ -177,7 +176,6 @@ flowchart TD
 
 Bob Carter (Lead Solutions Architect) will oversee the system architecture, while Carol Reed (Backend/API Team Lead) will lead backend development. The remaining development teams will be responsible for their respective applications and external service integrations.
 
-
 ### 2.5 Evaluation of Existing Software Solutions
 
 Before developing the Smart Parking Platform, I wanted to look at some of the parking solutions that are already available. A lot of these platforms offer similar features to what we are proposing.
@@ -186,11 +184,11 @@ I wanted to understand what these platforms do well, some of their limitations a
 
 | Existing Solution | Strengths | Limitations | Opportunity for Our Platform |
 |---|---|---|---|
-| [ParkMobile](https://parkmobile.io/parking-providers/integrations) | Digital payments, parking reservations, availability and gate integrations. | Available features depend on the garage and the integrations it supports. | Review equipment compatibility and how accurately parking availability can be tracked. |
-| [PayByPhone](https://support.paybyphone.com/hc/en-001/articles/44058151082641-Reservation-Parking-FAQs) | Mobile payments, parking reminders and parking session management. | Its reservation service requires drivers to make a new reservation if additional time is needed. | Allow drivers to extend an existing parking session when additional time and capacity are available. |
-| [SpotHero](https://spothero.com/faq) | Prepaid parking reservations and different ways of verifying garage entry. | A reservation does not physically hold an individual parking space. | Use reservation records and sensor information to keep track of available parking capacity. |
-| [ParkWhiz](https://help.parkwhiz.com/support/solutions/articles/60001010474-i-need-to-stay-longer-how-do-i-extend-my-parking-) | Prepaid reservations, parking passes and different ways drivers can enter the garage. | Not all locations allow extensions, and drivers may have to pay for additional parking time at the facility. | Allow drivers to extend sessions and handle additional charges through the application when permitted. |
-| [Passport](https://www.passportinc.com/product/platform/) | Parking payments, permits, enforcement and parking management tools. | Its broader focus includes municipal parking and enforcement, which are outside the scope of our project. | Focus on the day-to-day operations of the parking garage. |
+| [ParkMobile](https://parkmobile.io/parking-providers/integrations) ([B01](https://parkmobile.io/parking-providers/integrations)) | Digital payments, parking availability, payment processors and access-control integrations. | Available integrations depend on a facility's systems and selected services. | Review equipment compatibility and how accurately parking availability can be tracked. |
+| [PayByPhone](https://support.paybyphone.com/hc/en-001/articles/44058151082641-Reservation-Parking-FAQs) ([B02](https://support.paybyphone.com/hc/en-001/articles/44058151082641-Reservation-Parking-FAQs)) | Reservations, upfront pricing and digital parking passes at participating facilities. | Reservation availability is limited to select locations; facility options and policies vary. | Explore session changes or extensions where the facility and its policies allow them. |
+| [SpotHero](https://spothero.com/faq) ([B03](https://spothero.com/faq)) | Prepaid parking reservations and facility-specific instructions for entry. | Its FAQ describes reservation passes and arrival instructions but does not promise an individually assigned stall. | Combine reservations with verified facility inventory and occupancy data. |
+| [ParkWhiz](https://help.parkwhiz.com/support/solutions/articles/60001010474-i-need-to-stay-longer-how-do-i-extend-my-parking-) ([B04](https://help.parkwhiz.com/support/solutions/articles/60001010474-i-need-to-stay-longer-how-do-i-extend-my-parking-)) | Prepaid reservations, parking passes and an extension option at some locations. | Extensions are not available at every location; additional time may need to be paid for on site. | Allow in-app extensions and additional charges when facility policies permit them. |
+| [Passport](https://www.passportinc.com/product/platform/) ([B05](https://www.passportinc.com/product/platform/)) | Mobile payments, parking enforcement, permitting and parking-management tools. | Its platform also covers broader curb-management and enforcement functions outside this project's scope. | Focus the initial release on participating-garage operations and verified occupancy. |
 
 **Opportunities for Differentiation**
 
@@ -205,13 +203,13 @@ Some areas I would pay more attention to are:
 - Giving parking operators the information and tools they need to manage their facilities.
 - Planning for situations where sensors, gate equipment or external services stop working.
 
-These are areas I would like to focus on when developing the platform. We would still need feedback from parking operators and actual testing to determine whether our solution offers an advantage over the existing platforms.
+Based on the information I found, these are areas I would pay more attention to when planning our platform. I would still need to speak with parking operators and test the proposed features before deciding whether our platform offers an advantage over existing options.
 
 ## 3. Functional Requirements
 
 The functional requirements describe what the Smart Parking Platform should be able to do. When putting together these requirements, I considered the different types of users, how they would interact with the mobile and web applications, and the processes that would need to take place in the background.
 
-These requirements will also assist us when developing our use cases, work breakdown structure, product backlog and acceptance tests.
+I will use these requirements to develop the use cases, organize the work and determine what needs to be tested.
 
 - FR1: The system shall allow drivers to create an account and save their basic vehicle information. Returning drivers shall be able to sign in and recover their account securely.
 
@@ -294,33 +292,78 @@ The business rules below define how the platform should handle reservations, pay
 
 ## 4. Non-Functional Requirements
 
-- NFR1: Authentication - The system will require users to authenticate before accessing protected driver, operator, finance, or administrative functions.
-- NFR2: Authorization - The system shall use role based access control to restrict system functions based on each user's role.
-- NFR3: Connectivity - The system shall require network connectivity for functions that are dependent on real time parking information, payments, notifications, and more. Unavailable or uncertain information shall be identified.
-- NFR4: Hardware Compatibility - The system shall support compatible parking sensors, QR scanners, gate controllers, and other approved hardware.
-- NFR5: Data Consistency - The system shall maintain consistent reservation, payment, check-in, occupancy, and parking availability information across the full platform.
-- NFR6: Security - The system shall protect sensitive information during transmission and storage.
-- NFR7: Payment Security - The system shall process digital payments through the approved payment provider and will avoid storing unnecessary payment information.
-- NFR8: Usability - The driver mobile application shall provide a graphical user interface for searching, reserving, paying for, entering, and managing parking sessions.
-- NFR9: Administrative Usability - The operator web portal shall organize facility management, pricing, reporting, gate controls, and access-management functions in an accessible interface.
-- NFR10: Mobile Compatibility - The mobile application shall operate on supported mobile devices that provide internet access, location services, QR-code display capability, and push-notification support.
-- NFR11: Web Compatibility - The operator and administrative portal shall operate through the platform's supported modern web browsers.
-- NFR12: Integration - The system shall support communication with external payment, mapping, notification, sensor, scanner, and gate-control services.
-- NFR13: Auditability - The system shall maintain records of administrative actions, including gate overrides, access-control changes, policy changes and reconciliation.
-- NFR14: Scalability - The system shall be designed to support additional users, parking facilities, reservations, and connected devices without requiring a complete redesign and completely new infrastructure.
-- NFR15: Maintainability - The system shall allow facility information, pricing rules, integrations, and configurable system settings to be updated without rebuilding the entire platform.
-- NFR16: Privacy - The system shall access driver location information only when a location based task is required and the user has granted the appropriate permission. Data retention and access will follow the approved policy.
-- NFR17: Reliability - The system shall preserve completed reservation, payment, check-in, and administrative transaction records if an individual external service temporarily becomes unavailable.
-- NFR18: Availability - The system shall be available to users during the supported operating periods of participating parking facilities. The proposed availability target is 99.99% during these periods.
-- NFR19: Accessibility - The system shall support accessible navigation, readable content, screen reader labels and keyboard access where applicable.
-- NFR20: Recovery - The system shall preserve transaction records, flag uncertain occupancy and support reconciliation after a service interruption.
+The functional requirements explain what the platform should do. The non-functional requirements describe how it should operate. Because the platform handles payments, personal information and garage equipment, I paid particular attention to security, reliability, performance and compatibility.
+
+- NFR1: Authentication - The system shall require users to authenticate before accessing protected driver, operator, finance or administrative functions.
+
+- NFR2: Authorization - The system shall use role-based access control to restrict system functions based on each user's role.
+
+- NFR3: Connectivity - The system shall require network connectivity for functions that depend on real-time parking information, payments and communication with external services. Unavailable, outdated or uncertain information shall be clearly identified.
+
+- NFR4: Hardware Compatibility - The system shall support compatible parking sensors, QR scanners, gate controllers and other approved hardware.
+
+- NFR5: Data Consistency - The system shall maintain consistent reservation, payment, check-in, departure, occupancy and parking availability information across both applications.
+
+- NFR6: Security - The system shall protect sensitive information through encryption during transmission and storage.
+
+- NFR7: Payment Security - The system shall process digital payments through Stripe and avoid storing unnecessary payment card information.
+
+- NFR8: Usability - The driver mobile application shall provide a clear and easy-to-navigate interface for finding, reserving, paying for and managing parking sessions.
+
+- NFR9: Administrative Usability - The operator web portal shall organize its functions into modules that allow authorized personnel to easily manage their day-to-day responsibilities.
+
+- NFR10: Mobile Compatibility - The mobile application shall operate on supported mobile devices that provide internet access, location services, QR-code display and push-notification support.
+
+- NFR11: Web Compatibility - The operator web portal shall operate on the supported versions of modern web browsers.
+
+- NFR12: Integration - The system shall support communication with external payment, mapping, notification, sensor, scanner and gate-control services.
+
+- NFR13: Auditability - The system shall maintain records of administrative actions, including gate overrides, access-control changes, policy changes and reconciliation activities.
+
+- NFR14: Scalability - The system shall be designed to support an increase in users, parking facilities, reservations and connected devices without requiring a complete redesign of the platform.
+
+- NFR15: Maintainability - The system shall allow authorized personnel to update facility information, pricing rules and configurable settings without rebuilding the application. External integrations shall be maintainable without requiring a complete redesign.
+
+- NFR16: Privacy - The system shall access driver location information only when needed for a location-based feature and when the driver has granted permission. Data retention and access shall follow the approved policies.
+
+- NFR17: Reliability - The system shall preserve previously completed reservation, payment, check-in, departure and administrative transaction records when an external service becomes temporarily unavailable.
+
+- NFR18: Availability - The proposed system availability target is 99.99% during the supported operating periods of participating parking facilities. Availability shall be measured against the total supported operating time.
+
+- NFR19: Accessibility - The system shall support accessible navigation, readable content, screen reader labels and keyboard access where applicable. Applicable WCAG 2.2 Level AA criteria will be used when reviewing the interfaces.
+
+- NFR20: Recovery - The system shall support recovery after a service interruption, identify uncertain payment and occupancy information, and allow discrepancies to be reconciled before affected operations resume.
+
 - NFR21: Performance - The system shall meet the proposed map search and transaction integrity targets in Section 8.2.3.
 
-The supported browsers, devices, data retention periods and city requirements would be confirmed with the operator before release. I would review applicable WCAG 2.2 AA accessibility criteria and payment security requirements. Using Stripe does not automatically establish compliance.
+**Requirements to Confirm Before Release**
+
+Some of these requirements will need further clarification from the parking operator and our development teams before release.
+
+These include:
+
+- Supported mobile devices, operating systems and web browsers.
+- Data retention periods for account, transaction and audit records.
+- Applicable city ordinances and regulations.
+- Accessibility and payment security requirements.
+- How system availability and recovery will be measured.
+
+Grace Bennett (Quality Assurance & Testing Team Lead) will work with the development teams to establish how these requirements will be tested.
+
+Although Stripe will be responsible for processing our payments, we will still need to review the payment security requirements that apply to our platform.
 
 ## 5. Use Cases
 
-Category A: Driver and Mobile Application Interactions
+I organized the use cases into four categories to show how drivers, operators and automated services interact with the platform.
+
+- Category A: Driver and Mobile Application Interactions
+- Category B: Parking Facility and Administrative Interactions
+- Category C: Automated Platform Services
+- Category D: Parking Session Lifecycle
+
+Each use case identifies who or what starts the interaction, the conditions, the steps and the expected outcome. I used them to organize the backlog, identify dependencies and plan acceptance checks.
+
+**Category A: Driver and Mobile Application Interactions**
 
 ### UC-01: User Account Registration and Profile Setup
 
@@ -330,18 +373,21 @@ Category A: Driver and Mobile Application Interactions
 Steps:
 
 1. The driver launches the mobile application and selects "Register New Account".
-2. The driver enters an email address, password, phone number, vehicle license plate, and vehicle category.
-3. The system validates the entered information and checks whether the email address is already registered.
+2. The driver enters an email address, password, phone number, vehicle license plate and vehicle category.
+3. The system checks the information and whether the email address is already associated with an account.
 4. The system sends a verification code to the driver's phone through SMS.
 5. The driver enters the verification code.
 6. The system validates the code and activates the account.
 
-Postcondition: The driver's account is active, the vehicle information is saved, and the driver is logged into the application.
+Postcondition: The driver's account is active, the vehicle information is saved and the driver is logged into the application.
+
+**Alternative Flow:** Returning drivers can sign in using their existing account information. If a driver forgets their password, the system provides a secure account recovery process that verifies their identity before allowing them to reset their password.
 
 ### UC-02: Real-Time Interactive Parking Map Search
 
 - Actor: Driver
-- Precondition: The driver is authenticated and location services are enabled on the mobile device.
+- Supporting System: Mapping and Location Service
+- Precondition: The driver is authenticated, location services are enabled and the driver has granted location access.
 
 Steps:
 
@@ -351,26 +397,31 @@ Steps:
 4. The system retrieves current parking availability and published parking rates.
 5. The system displays nearby facilities on an interactive map.
 6. The driver selects a facility.
-7. The system displays facility details such as parking availability, parking types, EV charging availability, ADA parking, height restrictions, operating hours, and parking rates.
+7. The system displays facility details such as parking availability, parking types, EV charging availability, ADA parking, height restrictions, operating hours and parking rates.
 
 Postcondition: The driver can view nearby parking facilities and their current parking information.
+
+If parking availability cannot be confirmed, the system identifies the information as unavailable or outdated and does not allow reservations against unconfirmed capacity.
 
 ### UC-03: Reserve Parking
 
 - Actor: Driver
-- Precondition: The driver is authenticated and the selected parking facility has reservable capacity for the requested time period.
+- Precondition: The driver is authenticated and the selected parking facility has confirmed reservable capacity for the requested time period.
 
 Steps:
 
 1. The driver selects a parking facility.
-2. The driver enters the desired arrival time, departure time, and parking type.
+2. The driver enters the desired arrival time, departure time and parking type.
 3. The system checks parking availability for the selected time period.
 4. The system calculates the reservation cost.
-5. The driver reviews the reservation details and the facility policies.
+5. The driver reviews the reservation details, pricing and facility policies.
 6. The driver selects "Proceed to Checkout".
-7. The system creates a temporary reservation hold so another driver cannot reserve the same availability during checkout. The initial hold time is 10 minutes.
+7. The system checks availability again and creates a temporary hold to prevent overbooking.
+8. The system displays the checkout screen.
 
 Postcondition: The requested parking capacity is temporarily held for the driver while payment is completed.
+
+The initial checkout hold is 10 minutes. If the driver does not complete the payment within the configured time, the system releases the hold after confirming the payment status.
 
 ### UC-04: Process Digital Payment
 
@@ -382,32 +433,32 @@ Steps:
 
 1. The driver selects a saved payment method or enters a supported payment method.
 2. The system sends the payment request to Stripe.
-3. Stripe processes the payment authorization.
+3. Stripe processes the payment.
 4. Stripe returns the transaction result to the system.
-5. The system records the successful transaction after verifying the payment and available capacity.
-6. The system confirms the parking reservation.
+5. The system confirms that the payment went through and the garage can still honor the reservation.
+6. The system records the successful transaction and confirms the parking reservation.
 7. The system generates a unique QR entry credential for the reservation.
 
-Postcondition: The payment is recorded as successful, the reservation is confirmed, and the driver's QR entry credential is available in the application.
+Postcondition: The payment is recorded as successful, the reservation is confirmed and the driver's QR entry credential is available in the application.
 
-If payment fails, the system does not confirm the reservation. If the result is uncertain, the system checks the payment status before retrying or releasing the hold. If the payment is confirmed but the garage cannot honor the reservation, the system initiates an eligible refund.
+If payment fails, the system does not confirm the reservation. If the payment status is uncertain, the system checks the transaction before retrying the payment or releasing the hold. If the payment is successful but the garage cannot honor the reservation, the system initiates a refund.
 
 ### UC-05: Navigate to Parking Facility
 
 - Actor: Driver
 - Supporting System: Mapping and Location Service
-- Precondition: The driver has a confirmed parking reservation.
+- Precondition: The driver has a confirmed parking reservation and access to the supported navigation service.
 
 Steps:
 
 1. The driver opens the active reservation.
 2. The driver selects "Navigate to Facility".
 3. The system sends the facility location to the mapping and location service.
-4. The mapping and location service returns routing information.
-5. The application displays navigation directions.
-6. As the driver approaches the facility, the application keeps the QR entry credential easy to access.
+4. The mapping and location service provides routing information.
+5. The application displays the directions or opens the supported navigation service.
+6. The application keeps the QR entry credential accessible to the driver.
 
-Postcondition: The driver arrives at the selected parking facility with the QR entry credential available for check-in.
+Postcondition: The driver has access to directions to the selected parking facility and the QR entry credential needed for check-in.
 
 ### UC-06: Check In at Parking Facility via QR Code
 
@@ -418,54 +469,60 @@ Postcondition: The driver arrives at the selected parking facility with the QR e
 Steps:
 
 1. The driver presents the QR entry credential to the facility scanner at the entrance.
-2. The scanner reads the QR entry credential and sends it to the system for validation.
-3. The system verifies the reservation status, time period, and associated vehicle information.
+2. The scanner reads the QR credential and sends it to the system for validation.
+3. The system checks that the reservation is valid, the driver has arrived during the permitted time, the vehicle information matches and the QR code has not already been used.
 4. The system authorizes entry.
-5. The system sends an open command to the gate controller.
-6. The gate barrier opens and the vehicle entry is verified through supported equipment or a confirmed attendant event.
-7. The system updates the reservation from Reserved to Checked-In.
+5. The system sends a command to the gate controller to open the gate.
+6. The gate opens and the vehicle entry is verified through supported equipment or confirmation by an authorized attendant.
+7. The system updates the reservation status from Reserved to Checked-In.
 8. The system records the driver's arrival time.
-9. The system updates the facility's occupancy information without counting the same reserved capacity twice.
+9. The system updates the facility's occupancy information without counting the same parking capacity twice.
 
-Postcondition: The driver is admitted to the parking facility and the parking session becomes active. If the gate command fails or the entry is not verified, the system does not complete check-in. See UC-12 for manual assistance.
+Postcondition: The driver's entry is confirmed and the parking session becomes active.
+
+If the gate fails to open or vehicle entry cannot be verified, the system does not complete the check-in process. See UC-12 for manual assistance.
 
 ### UC-07: Extend Parking Reservation Duration
 
 - Actor: Driver
 - Supporting System: Stripe Payment Service
-- Precondition: The driver has an active checked-in parking session and the facility can support the requested extension.
+- Precondition: The driver has an active checked-in parking session and the facility permits parking extensions.
 
 Steps:
 
 1. The driver opens the active parking session.
 2. The driver selects "Extend Parking Duration".
 3. The driver chooses the amount of additional parking time.
-4. The system checks whether more time and parking capacity are available.
-5. The system calculates the additional payment required.
-6. The driver confirms the extension.
-7. The system processes the additional payment.
-8. The system updates the reservation expiration time after payment is confirmed.
+4. The system checks whether the additional time and parking capacity are available.
+5. The system calculates any additional payment required.
+6. The driver reviews and confirms the extension.
+7. The system temporarily holds the additional parking capacity while any required payment is processed.
+8. The system processes the additional payment through Stripe when required.
+9. The system updates the reservation expiration time after the payment and extension have been confirmed.
+10. The system records the updated parking session and transaction information.
 
-Postcondition: The parking session is extended and the updated transaction is recorded. If payment fails, the original expiration time remains.
+Postcondition: The parking session is extended and any additional payment is recorded.
+
+If the extension cannot be accommodated or the payment fails, the original expiration time remains. Uncertain payments must be reconciled before the additional capacity is released or another payment is attempted.
 
 ### UC-08: View Reservation History and Download Receipts
 
 - Actor: Driver
-- Precondition: The driver is authenticated and has at least one previous parking transaction.
+- Precondition: The driver is authenticated and has previous parking activity associated with their account.
 
 Steps:
 
 1. The driver opens "Parking History".
-2. The system retrieves completed and canceled parking sessions associated with the driver's account.
-3. The system displays the driver's previous parking sessions, transactions, reservations and refund status.
+2. The system retrieves the driver's previous reservations and parking sessions.
+3. The system displays previous parking sessions, transactions, reservations and applicable refund information.
 4. The driver selects a specific transaction.
 5. The system displays the transaction details.
-6. The driver selects "Download Receipt PDF".
+6. The driver selects "Download Receipt PDF" when a receipt is available.
 7. The system generates the requested PDF receipt.
 
-Postcondition: The driver can view past parking activity and download a receipt for the selected transaction.
+Postcondition: The driver can view their previous parking activity and download available receipts.
 
-Category B: Parking Facility and Administrative Interactions
+**Category B: Parking Facility and Administrative Interactions**
 
 ### UC-09: Configure Facility and Parking Inventory
 
@@ -475,37 +532,42 @@ Category B: Parking Facility and Administrative Interactions
 Steps:
 
 1. The operator opens "Facility Setup".
-2. The operator enters the facility name, address, total capacity, operating hours, number of floors or zones, and supported parking types.
-3. The operator defines parking types such as Standard, Compact, EV, and ADA.
+2. The operator enters the facility name, address, total capacity, operating hours, number of floors or zones and supported parking types.
+3. The operator defines parking types such as Standard, Compact, EV and ADA.
 4. The operator maps supported parking sensors to physical spaces or parking zones.
 5. The operator saves the facility configuration.
-6. The system validates the facility information.
-7. The system publishes the facility so drivers can find it when searching for nearby parking.
+6. The system validates the facility information and inventory configuration.
+7. The operator confirms that the required equipment and parking inventory are ready for use.
+8. The system publishes the facility so drivers can find it when searching for nearby parking.
 
-Postcondition: The parking facility and its inventory configuration are active and available to drivers.
+Postcondition: The parking facility and its verified inventory configuration are available to drivers.
+
+The operator can also view, update or remove facility information when permitted. Changes should not interfere with existing reservations or remove historical transaction records.
 
 ### UC-10: Configure Dynamic Pricing Rules
 
-- Actor: Parking Facility Operator or Administrator
-- Precondition: The operator is authenticated and authorized to manage facility pricing.
+- Actor: Parking Facility Operator or Authorized Administrator
+- Precondition: The user is authenticated and authorized to manage facility pricing and policies.
 
 Steps:
 
-1. The operator opens "Rate Management".
-2. The operator creates a dynamic pricing rule or updates an authorized facility policy.
-3. The operator selects an occupancy threshold or other permitted pricing condition.
-4. The operator defines the associated price adjustment or policy.
-5. The system checks the proposed rule against configured pricing limits and business rules.
-6. The system alerts the operator if the proposed rule violates a configured restriction.
-7. The operator activates an approved pricing rule.
-8. The system applies the rule when the configured conditions are met without changing the terms already accepted by the driver.
+1. The user opens "Rate Management".
+2. The user creates a dynamic pricing rule or updates an existing facility policy.
+3. For dynamic pricing, the user selects an occupancy threshold or another permitted pricing condition.
+4. The user defines the price adjustment or updates the applicable facility policy.
+5. The system checks the proposed changes against configured pricing limits and business rules.
+6. The system alerts the user if the proposed changes violate a configured restriction.
+7. The user activates the approved pricing rule or facility policy.
+8. The system applies the changes to eligible reservations without changing the terms already accepted by drivers.
 
 Postcondition: The approved dynamic pricing rule or facility policy is active for the selected parking facility.
+
+Authorized personnel can also configure cancellation, refund, arrival grace period and overstay policies. These policies must be available to drivers before checkout.
 
 ### UC-11: Generate Garage Occupancy and Revenue Report
 
 - Actor: Parking Facility Operator or Finance Personnel
-- Precondition: The user is authenticated and has reporting permissions.
+- Precondition: The user is authenticated and has the appropriate reporting permissions.
 
 Steps:
 
@@ -513,7 +575,7 @@ Steps:
 2. The user selects a parking facility.
 3. The user selects a reporting period.
 4. The user selects the desired reporting metrics.
-5. The system retrieves the required occupancy and transaction data.
+5. The system retrieves the required occupancy and transaction information.
 6. The system calculates the requested metrics.
 7. The system displays charts and summary information.
 8. The user may export the report in a supported format.
@@ -522,21 +584,23 @@ Postcondition: The requested occupancy or revenue report is displayed and can be
 
 ### UC-12: Manual Gate Override
 
-- Actor: Facility Attendant or Parking Operator
-- Precondition: The attendant is authenticated, authorized and the gate control system is available.
+- Actor: Facility Attendant or Authorized Parking Operator
+- Precondition: The user is authenticated, has permission to override the gate and the gate control system is available.
 
 Steps:
 
 1. The attendant identifies a driver experiencing a gate, QR check-in or exit problem.
 2. The attendant opens the "Gate Override" function.
-3. The attendant enters the vehicle license plate.
+3. The attendant enters the vehicle license plate and reviews the available reservation or session information.
 4. The attendant records the reason for the override.
-5. The system records the employee, the time of the override, the vehicle information, and the reason for the action.
+5. The system records the employee, time, vehicle information and reason for the action.
 6. The attendant confirms the override.
 7. The system sends the authorized command to open the gate and records the outcome.
-8. The attendant verifies whether the vehicle actually entered or exited before any occupancy correction.
+8. The attendant verifies whether the vehicle actually entered or exited before the system makes any occupancy changes.
 
-Postcondition: The override and the outcome are recorded in the system audit log. The garage follows its own procedure if the physical gate is not working.
+Postcondition: The gate override and its outcome are recorded in the system audit log.
+
+If the physical gate or connected equipment is unavailable, the garage follows its approved local procedure. Occupancy information is only updated after entry or departure has been verified.
 
 ### UC-13: Manage Users and Role-Based Access Control
 
@@ -550,48 +614,53 @@ Steps:
 3. The system displays the user's current role and permissions.
 4. The administrator modifies the user's role or permissions when necessary.
 5. The administrator may suspend or revoke access when required.
-6. The system updates the user's role-based access control permissions.
+6. The system updates the user's access permissions.
 7. The system records the administrative change.
 
-Postcondition: The user's access permissions and account status reflect the approved administrative changes.
+Postcondition: The user's permissions and account status are updated.
 
-Category C: Automated Platform Services
+**Category C: Automated Platform Services**
 
 ### UC-14: Expire Unused Reservation and Release Inventory
 
-- Trigger: The reservation grace period expires without a successful driver check-in.
-- Precondition: The reservation start time has passed by the configured grace period and the driver has not checked in.
+- Trigger: The reservation grace period expires without a verified driver check-in.
+- Precondition: The reservation start time has passed by the configured grace period and the driver's entry has not been confirmed.
 
 Steps:
 
-1. The system identifies reservations that have passed the permitted check-in grace period.
-2. The system verifies that no successful check-in occurred and no conflicting entry event is pending.
+1. The system identifies reservations that have passed the permitted arrival grace period.
+2. The system verifies that no successful check-in occurred and that there are no pending entry events requiring further review.
 3. The system changes the reservation status to No-Show / Expired.
-4. The system returns that parking capacity to available inventory once.
-5. The system applies any configured facility cancellation or no-show policy.
-6. The system records the expiration event.
-7. The system sends an expiration notification to the driver.
+4. The system invalidates the reservation's QR credential.
+5. The system releases the unused reserved parking capacity once.
+6. The system applies the facility's published no-show policy.
+7. The system records the expiration event.
+8. The system sends an expiration notification to the driver.
 
-Postcondition: The unused reservation is closed and the previously reserved parking capacity becomes available again. The initial arrival grace period is 15 minutes.
+Postcondition: The unused reservation is closed and the previously reserved parking capacity is released.
+
+The initial arrival grace period is 15 minutes. If vehicle entry is uncertain, the system flags the reservation for reconciliation before releasing the reserved capacity.
 
 ### UC-15: Send Parking Expiration Warning
 
 - Trigger: An active parking session reaches the configured expiration-warning threshold.
 - Supporting System: Apple Push Notification Service and Firebase Cloud Messaging
-- Precondition: The driver has an active checked in parking session and notifications are enabled.
+- Precondition: The driver has an active checked-in parking session and notifications are enabled.
 
 Steps:
 
 1. The system monitors active parking session expiration times.
-2. The system identifies a session that has reached the warning threshold.
+2. The system identifies a parking session that has reached the warning threshold.
 3. The system creates an expiration warning message.
 4. The system sends the notification through the appropriate mobile notification service.
 5. The driver's device receives and displays the notification when delivery succeeds.
-6. The system records the notification event.
+6. The system records the notification event and any available delivery information.
 
-Postcondition: The driver can receive a warning that the parking session is approaching expiration and return to the application to extend the session when permitted.
+Postcondition: An expiration warning is sent, allowing the driver to return to the application and extend their session when permitted.
 
-Category D: Parking Session Lifecycle
+The proposed warning threshold is 15 minutes before the parking session expires, as established in the Quality Management section.
+
+**Category D: Parking Session Lifecycle**
 
 ### UC-16: Cancel Parking Reservation
 
@@ -602,160 +671,189 @@ Steps:
 
 1. The driver opens the reservation.
 2. The system displays the cancellation policy and any eligible refund.
-3. The driver confirms cancellation.
-4. The system checks the reservation status, cancels the reservation and invalidates the QR credential.
-5. The system releases the reserved capacity once.
-6. The system sends confirmation and initiates an eligible refund.
+3. The driver selects the option to cancel the reservation.
+4. The system verifies the current reservation status and cancellation eligibility.
+5. The driver confirms the cancellation.
+6. The system rechecks eligibility, cancels the reservation and invalidates the QR credential.
+7. The system releases the unused reserved parking capacity once.
+8. The system sends a cancellation confirmation and initiates an eligible refund.
 
-Postcondition: The reservation is canceled and any eligible refund is tracked.
+Postcondition: The reservation is canceled, the reserved capacity is released and any eligible refund is tracked.
+
+If the reservation is not eligible for cancellation, the system informs the driver and the reservation remains active.
 
 ### UC-17: Process Parking Refund
 
 - Actor: Finance Personnel or Authorized Automated Process
 - Supporting System: Stripe Payment Service
-- Precondition: An eligible refund or verified duplicate charge exists.
+- Precondition: An eligible refund has been identified based on the original transaction and applicable business rules.
 
 Steps:
 
-1. The system checks the original payment and refund eligibility.
-2. The authorized user or system submits the refund request to Stripe using a unique reference.
+1. The system checks the original payment, refund eligibility and any previous refunds associated with the transaction.
+2. The authorized user or automated process submits the refund request to Stripe with a unique idempotency key for that logical request. Retries reuse the same key.
 3. The system checks the response from Stripe and records the refund status.
-4. The driver receives a notification about the refund.
+4. The system updates the associated transaction records.
+5. The system notifies the driver of the refund status.
 
-Postcondition: The refund is recorded or remains pending reconciliation.
+Postcondition: The system records whether the refund succeeded, failed or remains pending. An unconfirmed refund must be reconciled before another attempt.
+
+Verified duplicate charges and reservations that the garage cannot honor qualify for a refund. Other refunds are handled according to the facility's published policy.
 
 ### UC-18: Exit Facility and Complete Parking Session
 
 - Actor: Driver
-- Supporting System: Supported Facility Exit Equipment
-- Precondition: The driver has an active checked-in or overstay session.
+- Supporting System: Supported Facility Exit Equipment and Gate Controller
+- Precondition: The driver has an active checked-in or overstay parking session.
 
 Steps:
 
-1. The exit equipment sends the vehicle or session information to the system.
-2. The system validates the active session and checks for any additional parking charges.
-3. The system records the confirmed departure or refers the exception to an authorized attendant.
-4. The system closes the session and updates the facility's occupancy information once.
-5. The driver can view the completed session, receipts and any outstanding balance.
+1. The driver approaches the facility exit.
+2. The system identifies the active session and checks for additional charges.
+3. The system handles outstanding charges according to the facility policy or refers them to an authorized attendant.
+4. The system authorizes the gate to open when applicable.
+5. Supported equipment or an authorized attendant confirms that the vehicle has departed.
+6. The system records the departure, closes the session, updates occupancy once and records the transaction.
+7. The driver can view the completed session, available receipts and any outstanding balance.
 
-Postcondition: The vehicle departure is recorded and the occupied capacity is released. An unverified departure does not release capacity.
+Postcondition: The session is closed and occupied capacity is released after departure is verified.
+
+Opening the gate does not confirm departure. If departure cannot be verified, the system flags the session for review and keeps the capacity occupied.
 
 ### UC-19: Manage Parking Overstay
 
-- Actor: Automated System / Driver
+- Actor: Automated System and Driver
+- Supporting System: Stripe Payment Service
 - Precondition: The paid parking time has ended and the vehicle departure has not been confirmed.
 
 Steps:
 
-1. The system identifies the overstay and keeps the space occupied.
-2. The system calculates the additional charge based on the facility's disclosed policy.
-3. The driver receives a notification and can pay the applicable amount.
-4. The system records the payment or outstanding balance for reconciliation.
+1. The system identifies the overstay and updates the session status.
+2. The system continues to count the parking capacity as occupied.
+3. The system calculates any additional charges based on the facility's published overstay policy.
+4. The system sends an overstay notification to the driver.
+5. The driver can review and pay any applicable additional charges through the application.
+6. The system records the payment status or outstanding balance for reconciliation.
 
-Postcondition: The session remains occupied until the vehicle departure is verified.
+Postcondition: The overstay and any additional charges are recorded. The parking capacity remains occupied until the vehicle departure is verified.
 
 ### UC-20: Reconcile Parking Occupancy and Payment Exceptions
 
-- Actor: Authorized Operator or Finance Personnel
-- Precondition: A payment or occupancy discrepancy has been flagged.
+- Actor: Authorized Parking Operator or Finance Personnel
+- Supporting System: Stripe Payment Service and Supported Facility Equipment
+- Precondition: A payment or occupancy discrepancy has been identified and flagged by the system.
 
 Steps:
 
-1. The user reviews the affected reservation, equipment events or payment records.
-2. The system checks the provider records and confirmed entry and exit information.
-3. The authorized user records the verified correction and reason.
-4. The system updates the affected records and saves the audit trail.
+1. The authorized user opens the flagged discrepancy.
+2. The user reviews the affected reservation, equipment events or payment records.
+3. The system checks the available payment provider records and confirmed vehicle entry and exit information.
+4. The user reviews the information and determines whether a correction can be verified.
+5. The authorized user records the correction and the reason for the change.
+6. The system updates the affected records and saves the action in the audit log.
+7. If the discrepancy cannot be resolved, the system keeps it flagged for further review.
 
-Postcondition: The discrepancy is resolved or remains flagged with an assigned owner.
+Postcondition: The discrepancy is resolved or remains flagged for follow-up.
 
-### 5.1 Parking Session Lifecycle
+Parking operators and finance personnel can only review and correct records within their authorized responsibilities. Unconfirmed payment or occupancy information must not be treated as verified.
 
-```mermaid
-flowchart TD
-    H[Temporary Hold] -->|Payment confirmed| R[Reserved]
-    H -->|Timeout and payment verified| HE[Hold Expired]
-    H -->|Payment uncertain| PR[Payment Reconciliation]
-    PR -->|Payment confirmed and capacity valid| R
-    PR -->|Not paid or refunded| HE
-    R -->|Eligible cancellation| C[Canceled]
-    C --> F[Refund if eligible]
-    R -->|No check-in after grace period| NS[No-Show / Expired]
-    R -->|Verified entry| A[Checked-In]
-    A -->|Extension paid| A
-    A -->|Paid time expires| O[Overstay]
-    A -->|Verified departure| D[Completed]
-    O -->|Verified departure| D
-    D --> P[Update occupancy and history]
-```
+### 5.1 Parking Reservation and Session Lifecycle
 
-*Figure 3. Proposed reservation and parking session lifecycle.*
+After developing the use cases, I wanted to show how the different stages of the parking process connect to each other. I split the lifecycle into checkout and reservation, followed by active parking and exit.
 
-The main thing I wanted to establish is the difference between a reservation expiring and a vehicle actually leaving. The system will not release occupied capacity just because the driver's paid parking time has ended.
+The first diagram shows checkout, reservation, cancellation and no-show handling.
+
+![Flow from parking selection through reservation confirmation, with payment and capacity exceptions](images/parking_reservation_lifecycle.png)
+
+<sub>**Figure 3a.** Checkout, payment, reservation, cancellation and no-show flow.</sub>
+
+The next diagram follows a confirmed reservation through parking and departure.
+
+![Flow for verified entry, session extensions, overstay handling, and verified departure](images/parking_session_lifecycle.png)
+
+<sub>**Figure 3b.** Active parking, extensions, overstay handling and verified exit.</sub>
+
+One of the most important things to consider throughout this process is the difference between reserved parking capacity and physical occupancy. A reservation can be canceled or expire before the driver arrives, allowing unused reserved capacity to be released. Once the vehicle has entered the garage, capacity remains occupied until departure is verified.
+
+I would use these diagrams when planning development because they show how features depend on each other. The system must confirm a reservation and payment before issuing a QR code, and verify departure before returning occupied capacity to inventory.
 
 ## 6. Work Breakdown Structure, Agile Estimation, and Project Schedule
 
 ### 6.1 Estimation Approach
 
-The Smart Parking Platform will use a three level Work Breakdown Structure to break the project into smaller, manageable areas of work. Level 1 represents the smart parking platform, level 2 represents the major parts of the platform, and level 3 represents the individual features and tasks that need to be completed.
+I used a three-level Work Breakdown Structure to divide the platform into manageable pieces. Level 1 is the platform, level 2 covers its main parts and level 3 lists the features and tasks.
 
-Story points will be assigned to level 3 feature tasks using the Fibonacci scale of 1, 2, 3, 5, 8, and 13. The story points are based on how complicated the task is, the risk, and the amount of effort to complete it. The points are used to compare the tasks to each other and do not represent the exact hours to complete the work.
+I estimated the level 3 feature tasks using the Fibonacci scale (1, 2, 3, 5, 8 and 13). The points compare relative complexity, risk and effort; they are not hours.
 
-Navigate to Parking Facility (Use Case 5) will be used as the one story point baseline because it is one of the simpler features in the platform. The system sends the selected parking facility location to the mapping service and receives the routing information back. The other tasks will be estimated by comparing them to this baseline.
+I used Navigate to Parking Facility (Use Case 5) as the one-point baseline. It mainly sends the selected facility location to the mapping service and displays the route. I estimated the other features relative to this one.
 
 ### 6.2 Three-Level Work Breakdown Structure
 
-```text
-1.0 Smart Parking Platform
+```mermaid
+flowchart LR
+    P["1.0 Smart Parking Platform"]
 
-1.1 Driver Account and Access
-    1.1.1 User Registration and Profile Setup (UC-01) [3 SP]
+    P --- A["1.1<br/>Driver Account and Access"]
+    A --- A1["1.1.1<br/>Registration, Authentication and<br/>Profile Setup — 3 SP"]
 
-1.2 Parking Discovery and Reservation
-    1.2.1 Real Time Interactive Parking Map Search (UC-02) [5 SP]
-    1.2.2 Reserve Parking and Temporary Capacity Hold (UC-03) [5 SP]
-    1.2.3 Navigate to Parking Facility (UC-05) [1 SP]
+    P --- B["1.2<br/>Parking Discovery and Reservation"]
+    B --- B1["1.2.1<br/>Interactive Parking Map Search<br/>— 5 SP"]
+    B --- B2["1.2.2<br/>Reservation and Temporary Capacity Hold<br/>— 5 SP"]
+    B --- B3["1.2.3<br/>Navigate to Parking Facility<br/>— 1 SP"]
 
-1.3 Payment and Driver Session Management
-    1.3.1 Process Digital Payment and Generate QR Credential (UC-04) [8 SP]
-    1.3.2 Extend Parking Reservation Duration (UC-07) [5 SP]
-    1.3.3 View Reservation History and Download Receipts (UC-08) [3 SP]
-    1.3.4 Cancel Parking Reservation (UC-16) [5 SP]
-    1.3.5 Process Parking Refund (UC-17) [5 SP]
-    1.3.6 Manage Parking Overstay (UC-19) [5 SP]
+    P --- C["1.3<br/>Payment and Parking Session Management"]
+    C --- C1["1.3.1<br/>Digital Payment and QR Credential<br/>— 8 SP"]
+    C --- C2["1.3.2<br/>Extend Parking Duration — 5 SP"]
+    C --- C3["1.3.3<br/>Parking History and Receipts — 3 SP"]
+    C --- C4["1.3.4<br/>Reservation Cancellation — 5 SP"]
+    C --- C5["1.3.5<br/>Parking Refund — 5 SP"]
+    C --- C6["1.3.6<br/>Parking Overstay Management<br/>— 5 SP"]
 
-1.4 Facility Operations and Hardware Integration
-    1.4.1 QR Check-In and Gate Control Integration (UC-06) [8 SP]
-    1.4.2 Configure Facility and Parking Inventory (UC-09) [8 SP]
-    1.4.3 Manual Gate Override and Audit Logging (UC-12) [5 SP]
-    1.4.4 Verify Exit and Complete Session (UC-18) [8 SP]
-    1.4.5 Reconcile Occupancy and Payment Exceptions (UC-20) [8 SP]
+    P --- D["1.4<br/>Facility Operations and Hardware Integration"]
+    D --- D1["1.4.1<br/>QR Check-In and Gate Control — 8 SP"]
+    D --- D2["1.4.2<br/>Facility and Inventory Configuration<br/>— 8 SP"]
+    D --- D3["1.4.3<br/>Manual Gate Override and Audit Logging<br/>— 5 SP"]
+    D --- D4["1.4.4<br/>Verified Exit and Session Completion<br/>— 8 SP"]
+    D --- D5["1.4.5<br/>Occupancy and Payment Reconciliation<br/>— 8 SP"]
 
-1.5 Operator, Reporting and Administration
-    1.5.1 Configure Dynamic Pricing Rules (UC-10) [8 SP]
-    1.5.2 Generate Occupancy and Revenue Reports (UC-11) [5 SP]
-    1.5.3 Manage Users and Role-Based Access Control (UC-13) [5 SP]
-    1.5.4 Operator Portal and Policy Management (UC-09, UC-10) [5 SP]
+    P --- E["1.5<br/>Operator, Reporting and Administration"]
+    E --- E1["1.5.1<br/>Dynamic Pricing Rules — 8 SP"]
+    E --- E2["1.5.2<br/>Occupancy and Revenue Reports — 5 SP"]
+    E --- E3["1.5.3<br/>Users and Role-Based Access — 5 SP"]
+    E --- E4["1.5.4<br/>Operator Portal and Policy Management<br/>— 5 SP"]
 
-1.6 Automated Platform Services
-    1.6.1 Expire Unused Reservations and Release Inventory (UC-14) [5 SP]
-    1.6.2 Send Parking Expiration Warning and Lifecycle Notifications (UC-15–UC-19) [5 SP]
+    P --- F["1.6<br/>Automated Platform Services"]
+    F --- F1["1.6.1<br/>Reservation Expiration and Inventory Release<br/>— 5 SP"]
+    F --- F2["1.6.2<br/>Expiration Warnings and Lifecycle Notifications<br/>— 5 SP"]
 
-1.7 Project Planning and Management
-    1.7.1 Project Acquisition and Charters
-    1.7.2 Requirements and Backlog Review
-    1.7.3 Schedule, Budget, Risk, and Change Monitoring
+    P --- G["1.7<br/>Project Planning and Management"]
+    G --- G1["1.7.1<br/>Project Acquisition and Charter"]
+    G --- G2["1.7.2<br/>Requirements and Backlog Review"]
+    G --- G3["1.7.3<br/>Schedule, Budget, Risk and Change Monitoring"]
 
-1.8 Architecture, Testing, and Release
-    1.8.1 System Architecture and Development Environments
-    1.8.2 Integration, Security, and Performance Testing
-    1.8.3 Deployment Preparation and Handover
+    P --- H["1.8<br/>Architecture, Testing and Release"]
+    H --- H1["1.8.1<br/>Architecture and Development Environments"]
+    H --- H2["1.8.2<br/>Integration, Functional, Security and<br/>Performance Testing"]
+    H --- H3["1.8.3<br/>Deployment Preparation and Handover"]
 
-1.9 Project Closure
-    1.9.1 Acceptance Review and Closure Report
-    1.9.2 Post-Project Maintenance Proposal
+    P --- I["1.9<br/>Project Closure"]
+    I --- I1["1.9.1<br/>Acceptance Review and Closure Report"]
+    I --- I2["1.9.2<br/>Post-Project Maintenance Proposal"]
+
+    classDef root fill:#183B56,color:#ffffff,stroke:#183B56
+    classDef major fill:#DCEAF5,color:#183B56,stroke:#7194AF
+    classDef feature fill:#F4F8FB,color:#233746,stroke:#A6B8C7
+    classDef support fill:#F2F2F2,color:#333333,stroke:#AAAAAA
+
+    class P root
+    class A,B,C,D,E,F,G,H,I major
+    class A1,B1,B2,B3,C1,C2,C3,C4,C5,C6,D1,D2,D3,D4,D5,E1,E2,E3,E4,F1,F2 feature
+    class G1,G2,G3,H1,H2,H3,I1,I2 support
 ```
 
-The added work covers planning, architecture, testing, and closure. It is included in the proposed 1,540 labor hours, rather than added on top of the budget. The feature estimates below are my use-case estimates. Section 7 breaks the work into smaller stories. These are different levels of estimation, so I would not add the two sets of points together.
+<sub>**Figure 4.** Three-level Work Breakdown Structure of the Smart Parking Platform.</sub>
+
+Planning, architecture, testing and closure are included in the proposed 1,540 labor hours. Section 6.3 estimates the main use-case features; Section 7 breaks the work into smaller stories. These are different levels of estimation, so their points should not be added together.
 
 ### 6.3 Story Point Estimation
 
@@ -782,64 +880,83 @@ The added work covers planning, architecture, testing, and closure. It is includ
 | 1.5.4 | Operator Portal and Policy Management | 5 | Provides the additional management interfaces and authorized facility policies. |
 | 1.6.1 | Expire Unused Reservations and Release Inventory | 5 | Finds reservations that passed the grace period, closes them, returns the parking capacity, and notifies the driver. |
 | 1.6.2 | Send Expiration and Lifecycle Notifications | 5 | Monitors session time and sends warnings and other lifecycle updates. |
+| **Total** | | **115** | |
 
 ### 6.4 Project Schedule and Task Dependencies
 
-I aligned the schedule with the 12-week plan and two-week sprints already used in this project. September 14 through December 4, 2026 is the proposed planning period. These dates do not confirm that development started or that a milestone was completed. Before using the schedule for actual work, I would check progress, team availability, and holiday coverage.
+I planned the project over 12 weeks, from September 14 to December 4, 2026, in six two-week sprints. November 26 and 27 are planned non-working days.
 
-The dates below are work windows, not full-time labor assignments. Some tasks overlap because different team members can work at the same time. FS means finish-to-start and SS means work can overlap once the part of the predecessor needed for the next task is ready. November 26 and 27 are planned non-working days.
+The dates in the table represent work windows rather than full-time assignments. Different teams can work at the same time. A finish-to-start (FS) dependency requires the predecessor to be finished before the next activity begins. A start-to-start (SS) relationship allows work to overlap; where a specific intermediate result is needed, I identified that readiness condition separately.
 
 | WBS ID | Work Package | Start–Finish (2026) | Dependency | Lead |
 |---|---|---|---|---|
-| 1.7.1 | Acquisition and charters | 09-14–09-18 | None | Alice |
-| 1.7.2 | Requirements and backlog review | 09-14–09-18 | 1.7.1 (SS) | Alice |
-| 1.7.3 | Schedule, cost, and risk monitoring | 09-14–12-04 | Throughout the project | Alice |
-| 1.8.1 | Architecture and environments | 09-14–09-18 | 1.7.2 (SS) | Bob |
-| 1.1.1 | Registration and profile | 09-14–10-09 | Initial account design; registration in S1, recovery in S2 | Carol |
-| 1.5.3 | User access and permission changes | 09-14–10-09 | Initial access in S1; changes in S2 | Carol |
-| 1.2.1 | Map search | 09-17–09-25 | 1.8.1 (SS); sample facility data | Henry |
-| 1.2.2 | Reservation hold and consistency | 09-21–10-09 | Initial account and map ready; hold in S1, consistency in S2 | Carol |
-| 1.3.1 | Payment and QR credential | 09-23–09-25 | Initial hold ready, 1.2.2 (SS) | Isabel |
-| 1.2.3 | Directions to garage | 09-28–09-28 | 1.3.1 (FS) | Henry |
-| 1.4.2 | Facility configuration and sensors | 09-28–10-23 | Initial operator access; setup S2, live display S3 | Emma |
-| 1.5.4 | Operator portal and policies | 09-28–10-09 | Initial operator access | Emma |
-| 1.3.4 | Cancellation | 09-28–10-09 | 1.3.1 (FS), 1.5.4 (SS) | Carol |
-| 1.6.1 | No-show expiry and inventory release | 09-28–10-09 | Initial reservation hold and payment ready | Carol |
-| 1.4.5 | Payment and occupancy reconciliation | 09-28–11-20 | Payment checks S2; occupancy after entry/exit; diagnostics S5 | Carol |
-| 1.3.5 | Refunds | 10-12–10-23 | 1.3.4 (FS); payment reconciliation foundation ready | Isabel |
-| 1.4.1 | QR entry and check-in | 10-12–10-16 | 1.3.1 (FS); facility and sensor setup ready | Frank |
-| 1.3.3 | History and receipts | 10-12–10-23 | 1.3.1 (FS); exit validation staged in S3 | Dan |
-| 1.3.2 | Session extension | 10-19–10-23 | 1.4.1 (FS) | Carol |
-| 1.4.3 | Manual override and audit logging | 10-19–10-23 | 1.4.1 and 1.5.3 (FS) | Frank |
-| 1.4.4 | Verify exit and complete session | 10-19–10-23 | 1.4.1 (FS) | Frank |
-| 1.5.1 | Dynamic pricing | 10-26–11-06 | 1.4.2 and 1.5.4 (FS) | Emma |
-| 1.3.6 | Overstay charges | 10-26–11-06 | 1.4.4 and 1.5.4 (FS) | Isabel |
-| 1.6.2 | Expiration and lifecycle notifications | 10-26–11-06 | 1.4.1, 1.4.4 and 1.3.5 (FS) | Dan |
-| 1.5.2 | Reports and remaining analytics | 10-26–12-01 | 1.4.1 and 1.4.4 (FS); staged S4–S6 | Emma |
-| 1.8.2 | Integration, security, and performance tests | 09-14–12-02 | Test each feature; final review after analytics | Grace |
-| 1.8.3 | Deployment preparation and handover | 11-23–12-04 | Prepare in parallel; release after readiness | Bob |
-| 1.9.1 | Acceptance review and closure | 11-23–12-04 | Final decision after testing and handover review | Alice |
-| 1.9.2 | Maintenance proposal | 11-23–12-04 | Alongside closure review | Alice |
+| 1.7.1 | Acquisition and charters | 09-14–09-18 | None | Alice Morgan |
+| 1.7.2 | Requirements and backlog review | 09-14–09-18 | 1.7.1 (SS) | Alice Morgan |
+| 1.7.3 | Schedule, cost, and risk monitoring | 09-14–12-04 | Throughout the project | Alice Morgan |
+| 1.8.1 | Architecture and environments | 09-14–09-18 | 1.7.2 (SS) | Bob Carter |
+| 1.1.1 | Registration and profile | 09-14–10-09 | Initial account design; registration in S1, recovery in S2 | Carol Reed |
+| 1.5.3 | User access and permission changes | 09-14–10-09 | Initial access in S1; changes in S2 | Carol Reed |
+| 1.2.1 | Map search (sample S1; live check S3) | 09-17–10-23 | 1.8.1 (SS); live availability after facility and telemetry readiness | Henry Davis |
+| 1.2.2 | Reservation hold and consistency | 09-21–10-09 | Initial account and map ready; hold in S1, consistency in S2 | Carol Reed |
+| 1.3.1 | Payment and QR credential | 09-23–09-25 | Initial hold ready, 1.2.2 (SS); further transaction checks in 1.4.5 | Isabel Clark |
+| 1.2.3 | Directions to garage | 09-28–09-28 | 1.3.1 (FS) | Henry Davis |
+| 1.4.2 | Facility configuration and sensors | 09-28–10-23 | Initial operator access; setup S2, live display S3 | Emma Wilson |
+| 1.5.4 | Operator portal and policies | 09-28–10-09 | Initial operator access; final policy rules verified before feature acceptance | Emma Wilson |
+| 1.3.4 | Cancellation | 09-28–10-09 | Initial policy, hold and payment capabilities; final policy validation before acceptance | Carol Reed |
+| 1.6.1 | No-show expiry and inventory release | 09-28–10-09 | Initial reservation hold and payment ready; final policy validation before acceptance | Carol Reed |
+| 1.4.5 | Payment and occupancy reconciliation | 09-28–11-20 | Payment checks S2; occupancy after entry/exit; diagnostics S5 | Carol Reed |
+| 1.3.5 | Refunds | 10-12–10-23 | 1.3.4 (FS); payment reconciliation foundation ready | Isabel Clark |
+| 1.4.1 | QR entry and check-in | 10-12–10-16 | 1.3.1 (FS); facility and sensor setup ready | Frank Ellis |
+| 1.3.3 | History and receipts | 10-12–10-23 | 1.3.1 (FS); exit validation staged in S3 | Dan Brooks |
+| 1.3.2 | Session extension | 10-19–10-23 | 1.4.1 (FS) | Carol Reed |
+| 1.4.3 | Manual override and audit logging | 10-19–10-23 | 1.4.1 and 1.5.3 (FS) | Frank Ellis |
+| 1.4.4 | Verify exit and complete session | 10-19–10-23 | 1.4.1 (FS) | Frank Ellis |
+| 1.5.1 | Dynamic pricing | 10-26–11-06 | 1.4.2 and 1.5.4 (FS) | Emma Wilson |
+| 1.3.6 | Overstay charges | 10-26–11-06 | 1.4.4 and 1.5.4 (FS) | Isabel Clark |
+| 1.6.2 | Expiration and lifecycle notifications | 10-26–11-06 | Applicable cancellation, refund, exit and overstay events; staged overlap | Dan Brooks |
+| 1.5.2 | Reports and remaining analytics | 10-26–12-01 | 1.4.1 and 1.4.4 (FS); staged S4–S6 | Emma Wilson |
+| 1.8.2 | Integration, functional, security, accessibility, usability, recovery and performance testing | 09-14–12-02 | Test each feature; final review after analytics | Grace Bennett |
+| 1.8.3 | Deployment preparation and handover | 11-23–12-04 | Prepare in parallel; release after readiness | Bob Carter |
+| 1.9.1 | Acceptance review and closure | 11-23–12-04 | Final decision after testing and handover review | Alice Morgan |
+| 1.9.2 | Maintenance proposal | 11-23–12-04 | Alongside closure review | Alice Morgan |
 
-Sprint 1 uses sample facility data for the map and checkout, as explained in Section 7. Full facility setup follows in Sprint 2, and the live map and occupancy display are checked in Sprint 3. Database consistency checks continue in Sprint 2 before gate integration. Reporting is completed in stages, including the driver expenditure summary in Sprint 6.
+Sprint 1 uses sample facility data for the driver map and test checkout. The checkout flow should show sample terms only; the garage must confirm its actual policies before feature acceptance. Facility configuration and initial sensor connections are planned for Sprint 2. In Sprint 3, I would verify the live map and occupancy display using current facility information. The team would complete the remaining transaction checks before relying on the payment and gate integrations.
 
-The main dependency runs from account and map setup to reservation holds, payment, QR entry, and session functions. Facility configuration also has to be ready before live gate and sensor testing. Grace reviews features during each sprint, with final integration and release checks near the end.
+The diagram shows the main dependencies between features. Entry depends on a valid reservation, confirmed payment and ready facility equipment. Cancellation and refund work can happen alongside entry and exit development. Grace would review each sprint's acceptance checks, and the final release decision would follow integration testing and a handover review.
 
 ```mermaid
 flowchart LR
-    A[Account and sample map] --> H[Reservation hold]
-    H --> P[Payment and QR credential]
-    P --> G[Verified entry]
-    F[Facility and sensor setup] --> G
-    G --> E[Exit and session completion]
-    P --> C[Cancellation and refund]
-    E --> R[Reconciliation and reports]
-    C --> R
-    R --> Q[Final acceptance checks]
-    Q --> D[Release decision]
+    A[Account access and sample map] --> H[Initial reservation hold]
+    H --> P[Test payment and QR credential]
+    P --> C[Cancellation and refund workflow]
+    POLICY[Authorized facility policies] --> C
+    F[Facility inventory and initial equipment setup] --> LIVE[Live map and occupancy verification]
+    F --> G[Verified entry]
+    P --> G
+    G --> X[Verified exit and session completion]
+    G --> EXT[Session extension]
+    G --> O[Overstay detection and charges]
+    POLICY --> O
+    C --> R[Payment and occupancy reconciliation]
+    X --> R
+    O --> N[Lifecycle alerts]
+    C --> N
+    X --> N
+    R --> REP[Reports and final analytics]
+    LIVE --> Q[Final acceptance checks]
+    EXT --> Q
+    REP --> Q
+    N --> Q
+    Q --> D[Release and acceptance decision]
+    classDef main fill:#DCEAF5,color:#183B56,stroke:#7194AF
+    classDef gate fill:#183B56,color:#ffffff,stroke:#183B56
+    class A,H,P,C,POLICY,F,LIVE,G,X,O,EXT,R,REP,N main
+    class Q,D gate
 ```
 
-*Figure 4. Main feature dependencies. Work windows and staged dependencies are listed in Section 6.4.*
+<sub>**Figure 5.** Main feature dependencies and proposed release-readiness checks.</sub>
+
+I would use the schedule table to review the specific dates and predecessors for each work package.
 
 ### 6.5 Project Milestones
 
@@ -847,92 +964,70 @@ flowchart LR
 |---|---|---|
 | 09/18/2026 | Requirements and Planning Baseline | Scope, requirements, backlog, architecture outline, and estimates reviewed. |
 | 09/25/2026 | Core Driver Functions | Account access, sample-data search, reservation hold, test payment, and QR pass connected. |
-| 10/09/2026 | Facility Setup and Data Integrity | Inventory, sensors, operator access, policies and transaction checks ready for integration. |
+| 10/09/2026 | Facility Setup and Data Integrity | Facility setup, initial sensor connectivity, operator access, policies and transaction checks ready for integration. |
 | 10/23/2026 | Payment and Parking Entry/Exit Integration | Facility data, payment, QR check-in, extension, refund, receipt and verified exit checked together. |
 | 11/20/2026 | Operational Features | Main pricing, reconciliation, notifications and reporting functions ready for final checks. |
 | 12/01/2026 | Final Analytics | Remaining planned reports ready for final review. |
 | 12/02/2026 | Release Readiness | Required integration and acceptance tests reviewed; deployment and rollback material ready. |
-| 12/04/2026 | Final Smart Parking Platform Delivery | Unresolved issues, handover material, and acceptance decision reviewed. |
+| 12/04/2026 | Final Smart Parking Platform Delivery | Final delivery and acceptance decision. |
 
-These dates show when I plan to have each part ready. I would check the results before marking a milestone complete.
+I would mark a milestone complete only after reviewing its required evidence. Final delivery depends on the sponsor and garage representative accepting the platform.
 
 ### 6.6 Gantt Chart
 
-```mermaid
-gantt
-    title Smart Parking Platform - Proposed 12-week schedule
-    dateFormat YYYY-MM-DD
-    axisFormat %m/%d
-    excludes weekends, 2026-11-26, 2026-11-27
-    section Development
-    Sprint 1 - Foundation :s1, 2026-09-14, 10d
-    Sprint 2 - Facility setup :s2, 2026-09-28, 10d
-    Sprint 3 - Entry and exit :s3, 2026-10-12, 10d
-    Sprint 4 - Pricing and reconciliation :s4, 2026-10-26, 10d
-    Sprint 5 - Operational reports :s5, 2026-11-09, 10d
-    Sprint 6 - Release review :s6, 2026-11-23, 8d
-    section Milestones
-    Baseline :milestone, 2026-09-18, 0d
-    Core driver functions :milestone, 2026-09-25, 0d
-    Entry and exit integration :milestone, 2026-10-23, 0d
-    Operational features :milestone, 2026-11-20, 0d
-    Release readiness :milestone, 2026-12-02, 0d
-    Final delivery :milestone, 2026-12-04, 0d
-```
+This Gantt chart shows the work-package dates and leads from Section 6.4 alongside the six sprints and eight milestones in Section 6.5. The schedule table provides the full testing scope and dependencies.
 
-*Figure 5. Proposed sprint-level Gantt schedule. The detailed work package dates are in Section 6.4 and will be used for the Excel Gantt chart.*
+![Smart Parking Platform Project Gantt Chart](images/project_gantt.png)
 
-![Smart Parking Platform Draft Project Gantt Schedule](images/GANTT_HW2.png)
-
-*Figure 6. Original Homework 2 Gantt chart, retained as historical planning evidence rather than the revised schedule.*
+<sub>**Figure 6.** Proposed project schedule showing work packages, sprint allocations and project milestones.</sub>
 
 ## 7. Agile Backlog and Sprint Planning
 
 ### 7.1 Product Backlog Overview
 
-The original Jira product backlog has 48 stories across four epics. I selected 13 stories for Sprint 1 and left 35 in the product backlog. For the revised plan, I kept the existing IDs and estimates, updated the checkout hold and other affected acceptance checks, and added nine proposed stories for the parking lifecycle. The revised backlog has 57 stories totaling 235 points. I kept the earlier estimates where the new work is covered by separate stories and estimated the new stories using the same Fibonacci scale.
+The Jira backlog has 48 stories across four epics; I selected 13 for Sprint 1 and left 35 in the product backlog. I added nine lifecycle stories, tracked separately from Jira issue IDs, to cover the full parking process. The 57 stories total 235 points and retain the existing IDs and estimates where applicable.
 
-I will use Excel for the final planning baseline. The Jira screenshots show the original setup, not completed development. I would confirm with the instructor whether any additional Jira evidence is needed.
+The Jira board and backlog screenshots show how the Sprint 1 work fits into the overall backlog.
 
 ### 7.2 Sprint 1 Planning
 
-For Sprint 1, I selected 13 stories totaling 49 story points. I named the sprint Sprint 1 — Smart Parking Foundation because I wanted to focus on the main features that a driver would need to get started with the platform. My sprint goal is to deliver the foundation for account access, garage search, reservation hold, payment processing, and QR pass generation.
+For Sprint 1, I selected 13 stories totaling 49 points. I called it Sprint 1 — Smart Parking Foundation because it focuses on the features a driver needs to get started: account access, garage search, reservation holds, payment and QR passes.
 
 I selected 4 Login & Authentication stories worth 14 points, 5 UI stories worth 17 points, and 4 Backend stories worth 18 points. I prioritized these stories because they support each other. For example, a driver needs to create an account and find a garage before making a reservation. The platform also needs to hold the parking capacity during checkout, process the payment, and generate a QR pass after the reservation is confirmed.
 
-I also considered the dependencies from my earlier project planning. For the initial garage map and detail cards, I would use sample facility data because the full operator facility setup is still in the remaining backlog. This allows me to plan the driver experience first without treating every backend and operator feature as completed.
+For the initial garage map and detail cards, I would use sample facility data until the operator setup work is ready in a later sprint. This lets me build out the driver experience while the operator tools are being developed.
 
-Since this is my first sprint, the 49 story points represent my proposed scope, not an established team velocity. I have not started the sprint in Jira because this stage is focused on planning.
+I would use the 49 points to set an initial sprint scope, then compare the workload with the team's capacity during sprint planning.
 
 ### 7.3 Jira Backlog and Sprint Evidence
 
 I created the Scrum project in Jira, added the four epics, and imported all 48 stories. I then assigned each story to its matching epic and moved my 13 selected stories into Sprint 1. My Jira backlog shows the Sprint 1 goal, the 49-point estimate, and the 35 stories remaining in the product backlog.
 
-These screenshots show my earlier Jira setup. I kept the original evidence and will maintain the revised plan in Excel rather than create evidence of work that was not done.
+Together, these screenshots show the Sprint 1 board and its place in the product backlog.
 
-![Original Jira Evidence 1](images/Jira_1.png)
+![Jira Sprint 1 planning board showing the 13 selected stories and 49 planned points](images/jira_sprint_1_board.png)
 
-*Figure 7. Original Jira planning evidence 1 (historical).*
+<sub>**Figure 7.** Jira Sprint 1 board with 13 planned work items and a 49-point estimate.</sub>
 
-![Original Jira Evidence 2](images/Jira_2.png)
+![Jira Sprint 1 work items and total estimate](images/jira_sprint_1_work_items.png)
 
-*Figure 8. Original Jira planning evidence 2 (historical).*
+<sub>**Figure 8.** Jira Sprint 1 list showing all 13 planned work items and the 49-point total.</sub>
 
-![Original Jira Evidence 3](images/Jira_3.png)
+![Jira product backlog showing 35 remaining work items](images/jira_product_backlog.png)
 
-*Figure 9. Original Jira planning evidence 3 (historical).*
+<sub>**Figure 9.** Jira product backlog with 35 work items remaining after the Sprint 1 selection.</sub>
 
-![Original Jira Evidence 4](images/Jira_4.png)
+![Jira product backlog work items and story point estimates](images/jira_backlog_estimates.png)
 
-*Figure 10. Original Jira planning evidence 4 (historical).*
+<sub>**Figure 10.** Jira backlog list showing remaining driver, backend and reporting stories with estimates.</sub>
 
-![Original Jira Evidence 5](images/Jira_5.png)
+![Jira backlog continuation with remaining reporting work items](images/jira_reporting_backlog.png)
 
-*Figure 11. Original Jira planning evidence 5 (historical).*
+<sub>**Figure 11.** Jira backlog continuation showing reporting work items and their estimates.</sub>
 
-![Original Jira Evidence 6](images/Jira_6.png)
+![Jira final backlog items and total remaining work](images/jira_backlog_summary.png)
 
-*Figure 12. Original Jira planning evidence 6 (historical).*
+<sub>**Figure 12.** Final Jira backlog view showing the remaining work items and total estimate.</sub>
 
 ### 7.4 Complete Product Backlog
 
@@ -946,7 +1041,7 @@ As a driver, I want to register my account and vehicle so that I can manage my p
 
 Acceptance: Validate required fields and duplicate email; save the vehicle against the correct account.
 
-**AUTH-02 / SCRUM-10: Phone Number SMS 2FA Verification — 3 SP**
+**AUTH-02 / SCRUM-10: SMS Account Verification — 3 SP**
 
 As a driver, I want to verify my phone number with an SMS code so that I can activate my account.
 
@@ -964,13 +1059,13 @@ As a user, I want to recover my password through an email link so that I can reg
 
 Acceptance: Issue a single-use expiring reset link without revealing whether an account exists; invalidate used links.
 
-**AUTH-05 / SCRUM-13: Modify Employee Access Permissions & Revoke Accounts — 5 SP**
+**AUTH-05 / SCRUM-13: Manage Employee Permissions and Accounts — 5 SP**
 
 As an administrator, I want to modify or revoke employee permissions so that I can limit access to authorized staff.
 
 Acceptance: Apply server-side role changes; deny revoked access on the next protected request and record the change.
 
-**AUTH-06 / SCRUM-14: OAuth 2.0 / JWT API Token Authentication — 5 SP**
+**AUTH-06 / SCRUM-14: Secure API Authentication — 5 SP**
 
 As a user, I want the system to verify my access so that other people cannot use my account data without permission.
 
@@ -982,7 +1077,7 @@ Acceptance: Validate token signature, expiry and intended audience; reject expir
 
 As a driver, I want to search a map of nearby garages so that I can locate participating parking.
 
-Acceptance: Request location consent; display sample facilities in Sprint 1 and explain denied permission or network failure.
+Acceptance: In Sprint 1, request location consent, display sample facilities, and explain denied permission or network failure. In Sprint 3, retrieve current facility and occupancy data, flag data older than 60 seconds, and prevent reservations against unconfirmed capacity.
 
 **UI-02 / SCRUM-16: Garage Detail Cards (Rates, Capacity, ADA, EV) — 3 SP**
 
@@ -1006,9 +1101,9 @@ Acceptance: Display only provider references and masked card details; show decli
 
 As a driver, I want to display my active QR pass so that I can present a valid entry credential.
 
-Acceptance: Display the pass only for confirmed payment; show facility and validity period and reject canceled credentials at validation.
+Acceptance: Display the QR credential only after payment and reservation capacity are confirmed. Show the facility and validity period. Reject canceled or invalid credentials at validation.
 
-**UI-06 / SCRUM-20: Turn-by-Turn Navigation Overlay to Garage Entrance — 1 SP**
+**UI-06 / SCRUM-20: Directions to Parking Facility — 1 SP**
 
 As a driver, I want to open directions to the garage entrance so that I can reach the correct facility.
 
@@ -1076,97 +1171,97 @@ Acceptance: Display last update time; flag telemetry older than 60 seconds and a
 
 #### Backend Processes — 16 Stories / 77 Points
 
-**BE-01 / SCRUM-31: 10-Minute Database Concurrency Hold Lock — 5 SP**
+**BE-01 / SCRUM-31: Reservation Hold and Capacity Control — 5 SP**
 
 As a driver, I want my reservation held during checkout so that another driver cannot book the same parking capacity.
 
 Acceptance: Enforce capacity in one database transaction; expire the configurable ten-minute hold once after payment verification and reject overbooking under concurrency.
 
-**BE-02 / SCRUM-32: Stripe Payment API Tokenization & Charge Processing — 8 SP**
+**BE-02 / SCRUM-32: Stripe Payment Processing — 8 SP**
 
 As a driver, I want to have my payment processed once so that a timeout does not produce a duplicate charge.
 
-Acceptance: Use Stripe tokens instead of saving card details; check uncertain payment results before retrying with the same idempotency key, and confirm parking capacity before issuing a pass.
+Acceptance: Use Stripe tokens instead of saving card details; check uncertain payment results before retrying the same logical payment with its original idempotency key ([B10](https://docs.stripe.com/api/idempotent_requests)). Use a new key for a genuinely new payment attempt, confirm parking capacity before issuing a pass, and reconcile uncertain results.
 
-**BE-03 / SCRUM-33: Cryptographic QR Token Generation Daemon — 3 SP**
+**BE-03 / SCRUM-33: Secure QR Credential Generation — 3 SP**
 
 As a driver, I want a QR pass linked to my confirmed reservation so that I can enter the correct garage.
 
-Acceptance: Bind a cryptographically protected credential to reservation, facility and validity; reject tampering, replay and unpaid reservations.
+Acceptance: Bind a secure credential to the reservation, facility and validity period; reject tampering, replay and unpaid reservations.
 
-**BE-04 / SCRUM-34: Optical QR Scanner Payload & Gate Barrier Relay Trigger — 8 SP**
+**BE-04 / SCRUM-34: QR Check-In and Gate Control — 8 SP**
 
 As a driver, I want to scan my QR pass at the gate so that I can enter the garage I booked.
 
 Acceptance: Validate credential and arrival window; send an idempotent command and verify entry before check-in.
 
-**BE-05 / SCRUM-35: Reservation Check-In Status Update & Inventory Decrement — 3 SP**
+**BE-05 / SCRUM-35: Confirm Check-In and Update Occupancy — 3 SP**
 
 As an operator, I want to record entry and update occupancy so that the session reflects confirmed entry.
 
 Acceptance: Move Reserved to Checked-In once; update physical occupancy without subtracting the same reserved capacity twice.
 
-**BE-06 / SCRUM-36: IoT Floor Sensor Telemetry Ingestion (MQTT/HTTP) — 8 SP**
+**BE-06 / SCRUM-36: Parking Sensor Data Integration — 8 SP**
 
 As an operator, I want to receive updates from parking sensors so that the availability shown matches what is happening in the garage.
 
 Acceptance: Validate device identity and event ordering; deduplicate messages and flag telemetry older than 60 seconds.
 
-**BE-07 / SCRUM-37: Incremental Rate Calculation & Secondary Extension Charge — 5 SP**
+**BE-07 / SCRUM-37: Calculate Extension Charges — 5 SP**
 
 As a driver, I want to reserve and pay for additional time so that my session can extend safely.
 
 Acceptance: Atomically validate extension capacity; charge once and retain the original end time if extension fails.
 
-**BE-08 / SCRUM-38: Grace Period Expiration Cron Daemon — 5 SP**
+**BE-08 / SCRUM-38: Reservation Grace-Period Expiration — 5 SP**
 
 As an operator, I want to identify reservations past their arrival grace period so that unused bookings can expire.
 
 Acceptance: Use the configured grace period (initially 15 minutes); exclude checked-in sessions and resolve simultaneous check-in versus expiration atomically.
 
-**BE-09 / SCRUM-39: Expired Reservation Inventory Release Daemon — 3 SP**
+**BE-09 / SCRUM-39: Expired Reservation Capacity Release — 3 SP**
 
 As an operator, I want to release unused reserved capacity so that the same inventory can be booked again.
 
 Acceptance: Release a qualifying expired reservation once; retain the payment record and apply the disclosed no-show and refund policy.
 
-**BE-10 / SCRUM-40: APNs/FCM Expiration Warning Push Notification Service — 3 SP**
+**BE-10 / SCRUM-40: Parking Expiration Push Notification — 3 SP**
 
 As a driver, I want to receive a warning before session expiry so that I have time to act.
 
 Acceptance: Queue the alert 15 minutes before expiry; submit within 60 seconds and log acceptance separately from device delivery.
 
-**BE-11 / SCRUM-41: Dynamic Pricing Occupancy Threshold Engine — 8 SP**
+**BE-11 / SCRUM-41: Apply Occupancy-Based Pricing Rules — 8 SP**
 
 As an operator, I want to evaluate occupancy pricing rules so that new quotes use the configured rate.
 
 Acceptance: Evaluate current permitted data; reject conflicting rules and preserve an accepted checkout quote during its hold.
 
-**BE-12 / SCRUM-42: Immutable Audit Logger for Manual Gate Overrides — 5 SP**
+**BE-12 / SCRUM-42: Manual Gate Override Audit Log — 5 SP**
 
 As an operator, I want a record of each manual gate override so that I can review who opened the gate and why.
 
 Acceptance: Record authenticated employee, time, vehicle, facility, reason and outcome; prevent ordinary users from editing the log.
 
-**BE-13 / SCRUM-43: PDF Transaction Receipt Compilation Daemon — 3 SP**
+**BE-13 / SCRUM-43: PDF Receipt Generation — 3 SP**
 
 As a driver, I want to generate a PDF transaction receipt so that I can verify my payment.
 
 Acceptance: Include reservation, transaction, facility and charge breakdown; reconcile totals and label refunds separately.
 
-**BE-14 / SCRUM-44: License Plate String Sanitization & Input Validation — 2 SP**
+**BE-14 / SCRUM-44: Validate Vehicle Information — 2 SP**
 
 As a driver, I want to validate my vehicle information so that the correct vehicle is linked to my reservation.
 
 Acceptance: Normalize and validate input length and characters; reject malformed input without assuming one universal plate format.
 
-**BE-15 / SCRUM-45: Database Transaction Isolation & Consistency Maintenance — 5 SP**
+**BE-15 / SCRUM-45: Reservation and Database Consistency — 5 SP**
 
 As an operator, I want reservation records to stay accurate when several people book at once so that we do not confirm conflicting reservations.
 
 Acceptance: Test rollback, timeout and duplicate-event cases; preserve confirmed records and reconcile unresolved payment states.
 
-**BE-16 / SCRUM-46: Administrative Permission Adjustment Audit Trailing — 3 SP**
+**BE-16 / SCRUM-46: Employee Permission Change Log — 3 SP**
 
 As an administrator, I want to audit permission changes so that access decisions remain traceable.
 
@@ -1210,7 +1305,7 @@ As an operator, I want to review gate override logs so that I can investigate ex
 
 Acceptance: Filter by date, employee and facility; include reason and controller outcome and enforce reporting permission.
 
-**REP-07 / SCRUM-53: No-Show & Expired Reservation Leakage Report — 3 SP**
+**REP-07 / SCRUM-53: No-Show and Expired Reservation Report — 3 SP**
 
 As an operator, I want to review no-shows and expired reservations so that I can understand unused inventory.
 
@@ -1228,7 +1323,7 @@ As an operator, I want to review offline sensor diagnostics so that I can identi
 
 Acceptance: List the sensor, its last update, and how long it was offline; label simulated test data separately from actual sensor records.
 
-**REP-10 / SCRUM-56: Active Session Stay Duration Analytics Report — 3 SP**
+**REP-10 / SCRUM-56: Completed Parking Session Duration Report — 3 SP**
 
 As an operator, I want to analyze parking stay durations so that I can understand facility usage.
 
@@ -1246,13 +1341,13 @@ Acceptance: Provide the cancellation action in the app; cancel only eligible unc
 
 As an operator, I want to configure facility policies so that drivers know what to expect before checkout.
 
-Acceptance: Only authorized users can change policies; record the change and preserve terms already accepted by drivers.
+Acceptance: Only authorized users may configure cancellation, refund, arrival grace-period and overstay policies. Record changes, disclose applicable policies before checkout and preserve terms already accepted by drivers.
 
 **LIFE-03: Process Eligible Stripe Refunds — 5 SP**
 
 As a finance user, I want to process eligible refunds so that incorrect or refundable charges are returned to drivers.
 
-Acceptance: Verify eligibility and provider status; allow authorized refund review in the finance portal; prevent duplicate refunds and label pending refunds.
+Acceptance: Verify eligibility and provider status ([B09](https://docs.stripe.com/refunds)); allow authorized refund review in the finance portal; use a unique idempotency key for each logical refund request, reuse it for retries of that request ([B10](https://docs.stripe.com/api/idempotent_requests)), reconcile uncertain results, prevent duplicate refunds and label pending refunds.
 
 **LIFE-04: Validate Vehicle Exit Events — 5 SP**
 
@@ -1292,7 +1387,7 @@ Acceptance: Show reservation and session status, cancellation and departure reco
 
 ### 7.5 Individual Sprint Backlogs
 
-I divided the 12 weeks into six two-week sprints and kept the original Sprint 1 selection. The later sprints show how I would organize the remaining stories and the additional lifecycle work. I would adjust them after seeing how much work the team finishes. The last two sprints have fewer feature points because testing, fixes, and handover also take time. November 26 and 27 are planned non-working days.
+After planning Sprint 1, I organized the remaining stories into five more sprints, considering feature dependencies and team responsibilities. I would adjust the plan based on the team's progress. The last two sprints have fewer feature points to leave time for testing, fixes and handover. November 26 and 27 are planned non-working days.
 
 | Sprint | Dates | Workdays | Stories | Planned SP |
 | --- | --- | --- | --- | --- |
@@ -1350,7 +1445,7 @@ Goal: Connect QR entry, verified exit, live occupancy, extensions, refunds, rece
 | Carol | BE-05, BE-12, BE-13, LIFE-05 |
 | Isabel | BE-07, LIFE-03 |
 
-Other work: Test duplicate scans, failed gate commands, stale data, verified exit and permission checks.
+Other work: Test duplicate scans, failed gate commands, stale data, verified exit and permission checks. Repeat UI-01 with live facility data and verify stale-data restrictions.
 
 #### Sprint 4 — Pricing, Warnings, and Core Reports
 
@@ -1365,7 +1460,7 @@ Goal: Connect pricing, overstay charges, alerts, occupancy reconciliation and co
 | Carol | BE-11 |
 | Isabel | LIFE-06 |
 
-Other work: Test accepted prices, alert timing and report totals against the records.
+Other work: Test accepted prices, alert timing and report totals against the records. Verify lifecycle notifications for cancellation, refund, overstay and completed sessions, including previously built features.
 
 #### Sprint 5 — Reconciliation and Operational Reports
 
@@ -1398,29 +1493,17 @@ Alice coordinates each sprint, Bob reviews technical decisions, and Grace checks
 
 ### 7.6 Planned Sprint Workload and Controls
 
-```text
-Planned story points (not actual velocity)
-Sprint 1  ########################         49 SP
-Sprint 2  ################################ 63 SP
-Sprint 3  ##########################       52 SP
-Sprint 4  ##################               36 SP
-Sprint 5  ##############                   29 SP
-Sprint 6  ###                               6 SP
-```
-
-*Figure 13. Proposed sprint workload.*
-
-Sprint 2 has the largest proposed scope because the facility setup, cancellation rules and data consistency work are needed before later features. I moved the occupancy heatmap and override report to Sprint 5 to make more room for the lifecycle work in Sprint 4. The points are relative estimates and should not be converted directly into hours. I would review the proposed hours in Section 9 against each lead's work, and add resources or move lower priority work when needed. Required testing and security work should not be removed just to meet a story point target.
+Sprint 2 has the most story points because later features depend on facility setup, cancellation rules and accurate reservation records. I moved some reports to Sprint 5 to make room for lifecycle work in Sprint 4. The points are relative estimates, not hours. Before each sprint, I would review the workload against team availability and adjust the plan as needed. I would not remove important testing or security work just to meet a story-point target.
 
 ## 8. Risk, Quality, and Communication Management
 
-In this section I looked at what could go wrong with the Smart Parking Platform, how I would check that everything works, and how we would keep everyone updated. I updated the communication plan to use the same nine member team listed in Section 9 and picked some numbers to help measure the quality of the system.
+In this section, I identified risks that could affect the Smart Parking Platform, planned how I would review system quality and outlined how the team would communicate.
 
 ### 8.1 Risk Management Plan and Risk Register
 
 #### 8.1.1 Risk Management Strategy
 
-I don't want to only look at software bugs because this platform relies on more than just the app. If a sensor stops working, a payment doesn't go through or a Houston storm knocks out power, drivers still have a problem. So I looked at technical, operational, schedule, cost and weather risks. For each one I gave it a score, somebody to handle it and a plan. We can come back to the list whenever something changes.
+When identifying risks, I considered the software, outside services, garage equipment and the people needed to develop the platform. For each risk, I identified an owner, estimated its likelihood and impact, and planned a response. I would review the register weekly and when project conditions change.
 
 The four responses I would use are:
 
@@ -1433,7 +1516,7 @@ Stripe is a good example. Even though it handles payments, we still have to make
 
 #### 8.1.2 Probability and Impact Matrix
 
-I used a scale of 1 to 5 for how likely each risk is and how much it would affect us. Then multiplied the two numbers:
+I used a scale of 1 to 5 for how likely each risk is and how much it would affect the project. I multiplied the two values:
 
 Risk score = Probability x Impact
 
@@ -1445,23 +1528,17 @@ Risk score = Probability x Impact
 | 4 | Likely | Major issue that could delay a milestone or affect reservations, payments or entry. |
 | 5 | Almost certain | Severe issue such as sensitive data exposure, serious transaction loss or a long disruption. |
 
-I grouped the scores into low (1 to 4), medium (5 to 9), high (10 to 16) and critical (17 to 25). Low is green, medium is yellow and both high and critical use red in the planned visual. I kept the scores in the matrix so it's still easy to tell them apart.
+I grouped the scores into low (1 to 4), medium (5 to 9), high (10 to 16) and critical (17 to 25).
 
-| Probability / Impact | 1 | 2 | 3 | 4 | 5 |
-|---|---|---|---|---|---|
-| 5 | 5 Medium | 10 High | 15 High | 20 Critical | 25 Critical |
-| 4 | 4 Low | 8 Medium | 12 High | 16 High | 20 Critical |
-| 3 | 3 Low | 6 Medium | 9 Medium | 12 High | 15 High |
-| 2 | 2 Low | 4 Low | 6 Medium | 8 Medium | 10 High |
-| 1 | 1 Low | 2 Low | 3 Low | 4 Low | 5 Medium |
+![Five by five probability and impact matrix](images/risk_matrix.png)
 
-*Figure 14. Probability and impact matrix.*
+<sub>**Figure 13.** Risk probability and impact matrix using the proposed scoring thresholds.</sub>
 
 A critical risk needs attention right away. High risks should be handled before releasing the part of the system they affect. I would check medium risks each sprint and keep low risks on the list in case they change. Something serious like unauthorized gate access needs to be reported right away, regardless of the score.
 
 #### 8.1.3 Risk Register
 
-I have kept all 14 risks Open. Alice would record when each risk was reviewed, what action is needed, and whether its status has changed. The scores are my estimates of likelihood and impact. We would need actual results before saying a response worked.
+I identified 14 risks to monitor throughout the project and recorded them in the risk register. Alice would record each review, follow-up action and status change.
 
 **RSK-01: Stripe payment outage or uncertain payment result**
 
@@ -1469,7 +1546,7 @@ I have kept all 14 risks Open. Alice would record when each risk was reviewed, w
 - Probability: 2 | Impact: 5 | Score: 10, High (Red)
 - Owner: Isabel Clark (Payment Integration Engineer) | Strategy: Mitigation
 - Risk: Stripe could time out while someone is paying. If we don't know whether the payment went through, we also shouldn't tell the driver their parking is confirmed (UC-04).
-- Plan: First check the payment status before trying to charge the driver again. If we need to retry, use the same idempotency key so the retry doesn't create a second payment. When Stripe isn't responding, we should stop those checkouts and tell the driver the payment is pending or unavailable. Only give out the QR code after payment is confirmed. If too much time passes, check that parking is still available and refund through the normal process if it isn't.
+- Plan: Check payment status before trying to charge the driver again. If retrying the same payment, reuse its idempotency key to avoid creating a second charge ([B10](https://docs.stripe.com/api/idempotent_requests)). When Stripe isn't responding, stop checkout and tell the driver the payment is pending or unavailable. Issue a QR code only after payment is confirmed and the reservation can still be honored. If capacity is no longer available, use the normal refund process.
 - Trigger and follow-up: A timeout, pending payment, or mismatch between Stripe and the reservation record triggers reconciliation before another charge or QR pass.
 
 **RSK-02: Parking sensor information is missing or outdated**
@@ -1487,7 +1564,7 @@ I have kept all 14 risks Open. Alice would record when each risk was reviewed, w
 - Probability: 3 | Impact: 4 | Score: 12, High (Red)
 - Owner: Carol Reed (Senior Backend Developer) | Strategy: Mitigation
 - Risk: Two drivers could try to book the last available space at the same time, and both might end up thinking it's theirs (FR6, NFR5, UC-03).
-- Plan: The system needs to check availability and hold the space together, not as two separate steps where someone else could book between them. I would start with a ten minute checkout hold and test what happens when multiple people book at once, refresh or retry. If the system finds two reservations for the same capacity, stop those reservations and check the database records. We should only free a hold after confirming it expired and reconciling any uncertain payment. A Redis lock might help, but the database still needs to enforce the limit.
+- Plan: Check availability and create the hold in the same database transaction so another driver cannot book the same capacity between those steps. I would start with a configurable ten-minute hold and test simultaneous bookings, refreshes and retries. The database must enforce the capacity limit. Release a hold only after confirming it expired and reconciling any uncertain payment.
 - Trigger and follow-up: A repeated capacity conflict or duplicate reservation triggers a review of the affected inventory and transaction records.
 
 **RSK-04: QR scanner or garage gate does not respond**
@@ -1504,7 +1581,7 @@ I have kept all 14 risks Open. Alice would record when each risk was reviewed, w
 - Category: Operational
 - Probability: 3 | Impact: 2 | Score: 6, Medium (Yellow)
 - Owner: Dan Brooks (Lead Mobile Developer) | Strategy: Mitigation, with remaining delivery risk accepted
-- Risk: A drivers warning about their parking time might not reach their phone (FR23, UC-15).
+- Risk: A driver's warning about their parking time might not reach their phone (FR23, UC-15).
 - Plan: Record whether Apple or Firebase accepted the notification and retry failed alerts while there is still time. Drivers should also see their end time when they open the app. We could look at text messages later, but that would add cost and require consent. Sending a notification doesn't always mean somebody saw it.
 - Trigger and follow-up: A rejected or late alert triggers a retry while the warning is still useful; the session end time remains visible in the app.
 
@@ -1514,7 +1591,7 @@ I have kept all 14 risks Open. Alice would record when each risk was reviewed, w
 - Probability: 2 | Impact: 5 | Score: 10, High (Red)
 - Owner: Grace Bennett (QA & Security Engineer) | Strategy: Mitigation
 - Risk: Severe weather can affect garage power, connections, sensors and entry operations.
-- Plan: Watch for garages losing their connection. If a garage loses power or internet, stop new bookings there and let drivers know. Once service comes back, compare the parking and payment records before everything returns to normal. The garage would handle the gate and other physical problems using its own outage procedure.
+- Plan: Watch for garages losing their connection. If a garage loses power or internet, stop new bookings there and notify drivers. After service returns, Grace would review recovery checks while Frank and the garage operator verify equipment status and compare parking and payment records. Resume bookings only after the information is reconciled; the garage would use its local procedure for gate and equipment problems.
 - Trigger and follow-up: Loss of the facility connection triggers a booking pause and contact with the garage operator.
 
 **RSK-07: A developer is unavailable during Sprint 1**
@@ -1524,7 +1601,7 @@ I have kept all 14 risks Open. Alice would record when each risk was reviewed, w
 - Owner: Alice Morgan (Project Manager) | Strategy: Mitigation
 - Risk: One missing team member could hold up several tasks that depend on their work.
 - Plan: I would keep the notes and backlog updated so somebody else can pick up work if needed. For important tasks, more than one person should understand what is going on. If someone is out, we can move the work around and decide which lower priority stories can wait. After that, update our sprint estimates.
-- Trigger and follow-up: An absence affecting a dependent task triggers reassignment or a sprint-scope review. Alice should also check holiday coverage before committing the later sprints.
+- Trigger and follow-up: An absence affecting a dependent task triggers reassignment or a sprint-scope review.
 
 **RSK-08: Cloud services and integrations cost more than expected**
 
@@ -1550,8 +1627,7 @@ I have kept all 14 risks Open. Alice would record when each risk was reviewed, w
 - Probability: 3 | Impact: 4 | Score: 12, High (Red)
 - Owner: Isabel Clark | Strategy: Mitigation
 - Risk: A refund may be issued more than once or for the wrong transaction (FR26, FR30).
-- Plan: Verify the original payment, facility policy and provider response. Use a unique refund reference and record the reason.
-- Trigger and follow-up: A duplicate or unmatched refund triggers reconciliation before another refund is attempted.
+- Plan: Verify the original payment, facility policy and provider response. Use an idempotency key for each refund request, reuse it when retrying that request and record the reason. Reconcile a duplicate or unmatched refund before another attempt.
 
 **RSK-11: Vehicle exit is not recorded or occupancy is released early**
 
@@ -1576,8 +1652,8 @@ I have kept all 14 risks Open. Alice would record when each risk was reviewed, w
 - Category: Schedule / People
 - Probability: 3 | Impact: 4 | Score: 12, High (Red)
 - Owner: Alice Morgan | Strategy: Mitigation
-- Risk: The revised scope and holiday period may leave too little time for integration testing or handover.
-- Plan: Review assignments and capacity before each sprint. Arrange backup staff if needed, and target release readiness by December 2.
+- Risk: The team may not have enough hours to finish testing and handover, especially around the November holidays.
+- Plan: Review overall assignments and team capacity before each sprint, confirm holiday coverage and arrange backup support or reduce lower-priority scope if needed. Target release readiness by December 2.
 - Trigger and follow-up: A dependency delay, staffing shortfall or missed milestone triggers a recovery plan.
 
 **RSK-14: Regulatory, privacy or accessibility requirement missed**
@@ -1589,29 +1665,29 @@ I have kept all 14 risks Open. Alice would record when each risk was reviewed, w
 - Plan: Review the facility requirements with the operator and appropriate specialists. Document and test the applicable controls.
 - Trigger and follow-up: A mandatory requirement that has not been verified blocks the affected release.
 
-I would go back through the risks every week and at the end of each sprint. If one of these things actually happens, it becomes an issue we need to work on, not just something sitting on the risk list.
+I would review the risk register weekly and whenever project conditions change. If a risk occurs, I would record it as an issue, assign an action and review its impact on the project baseline.
 
 ### 8.2 Quality Management Plan
 
 #### 8.2.1 Quality Assurance
 
-Quality assurance is about trying to prevent problems while we build the platform. Before starting a story, I want us to know what needs to be done for it to count as complete. Someone else should review code before it gets added to the main branch. Testing and documentation should be part of finishing a task, not things we remember at the very end.
+I would use quality assurance throughout development to prevent problems rather than wait until the platform is finished. Before starting a story, the team should agree on its acceptance criteria. Code reviews, automated checks and updated documentation should be part of completing the work.
 
-Pull requests should run automatic checks too. For database changes, test them in staging first and have a way to undo the change if it causes problems. That is how I see qa, trying to catch mistakes in the process. Quality control is more about checking the actual results.
+Database changes should be tested in a separate environment first, with a way to reverse them if they cause problems. Quality assurance helps prevent defects; quality control checks whether completed work meets its requirements.
 
 #### 8.2.2 Quality Control
 
 For quality control, I would go through the features in the SRS and see if they work the way we described. My main tests would be:
 
 1. Driver process: Start with someone making an account, finding parking, reserving, paying and getting their QR code. Then test whether the code lets them check in, extend the session when permitted and complete the session after leaving.
-2. Payment and reservation problems: Have multiple people try to reserve at once. Test expired holds, payment retries, duplicated responses, cancellations, refunds and payments we can't immediately confirm. The number of spaces, reservations and payments should all match.
-3. Sensors, gates and permissions: Try disconnecting the sensors, sending different gate responses and having users open features outside their role. Check whether the logs record the right information. A simulator can help before we have access to the actual equipment, but the actual equipment still needs to be checked before acceptance.
-4. Speed: Have lots of users search for parking at once. Record how many were using the system, how long the test lasted, how fast the searches were and whether any failed.
+2. Payment and reservation problems: Have multiple people try to reserve at once. Test expired holds, payment retries, duplicated responses, cancellations, refunds and payments we can't immediately confirm. Reservation, capacity and payment records should remain consistent, with no double bookings or duplicate charges.
+3. Sensors, gates and permissions: Disconnect sensors, test different gate responses and attempt to access features without permission. Check that the audit logs contain the required information. A simulator can help before physical equipment is available, but the actual equipment must be checked before acceptance.
+4. Speed: Have many users search for parking at the same time. Record the number of users, test duration, search times and failures.
 5. Web and mobile interfaces: Test the supported devices and browsers, returning account access, accessibility and the permissions for each management role.
 
 #### 8.2.3 Quality Targets
 
-I picked a few numbers so we can tell whether the system is meeting the quality goals, instead of just saying it should be fast or reliable. These are proposed test targets, including the 99.99% availability goal, not achieved results or a contracted service guarantee.
+I set quality targets for availability, search speed, payment security and other key areas. Before release, the team would check them against the infrastructure, budget and operating needs.
 
 **Availability (NFR18)**
 
@@ -1623,13 +1699,13 @@ I picked a few numbers so we can tell whether the system is meeting the quality 
 
 **Map search performance (FR3–FR4, NFR21)**
 
-- Goal: With 1,000 people searching at once for 15 minutes, at least 95% of searches should finish in under 2 seconds and fewer than 1% should fail.
+- Goal: In a proposed 15-minute test with 1,000 concurrent searches, at least 95% should finish in under 2 seconds and fewer than 1% should fail. The team should confirm that this scenario reflects expected demand.
 - Start timing when someone searches and stop when the results show on the map. Record the test conditions too.
 - Check before release and after major changes. Responsible: Grace and Henry.
 
 **Payment data protection (NFR6–NFR7)**
 
-- Goal: Don't save full card numbers or security codes in the database or logs. Use Stripe payment references and a secure HTTPS connection.
+- Goal: Do not save full card numbers or security codes in the database or logs. Use Stripe payment references and a secure HTTPS connection, following the applicable payment-security requirements ([B07](https://www.pcisecuritystandards.org/standards/pci-dss/); [B08](https://stripe.com/guides/pci-compliance)).
 - Before release, check what the app saves and what shows up in logs. Review the payment security requirements too.
 - Responsible: Isabel and Grace.
 
@@ -1647,7 +1723,7 @@ I picked a few numbers so we can tell whether the system is meeting the quality 
 
 **Parking expiration warning (FR23, UC-15)**
 
-- Goal: Send the warning 15 minutes before parking expires, and get it to the notification service within 60 seconds of that point.
+- Goal: Queue the warning 15 minutes before parking expires and submit it to the notification service within 60 seconds of that point. Apple and Firebase provide platform notification services; provider acceptance does not prove delivery to a device ([B11](https://developer.apple.com/documentation/usernotifications); [B12](https://firebase.google.com/docs/cloud-messaging)).
 - Test the alerts before each release, including what happens when the provider is down. Keep track of accepted and rejected alerts and whether they reached a device.
 - Responsible: Dan Brooks (Lead Mobile Developer).
 
@@ -1659,7 +1735,17 @@ I picked a few numbers so we can tell whether the system is meeting the quality 
 
 Before we release anything, I would make sure the required tests pass and we save the results. I wouldn't release a feature that lets the wrong person open a gate, charges a driver incorrectly or gives someone parking they can't actually use. Smaller bugs can be reviewed with the project manager and product owner to decide what gets fixed now.
 
-The availability and performance goals still need to be reviewed against the selected infrastructure, costs and external service support. Appendix A includes acceptance checks for all functional and non-functional requirements. The results would be recorded after the tests are performed.
+I would work with Grace, the Product Owner and the technical leads to confirm the remaining acceptance targets before release. These include the supported devices and browsers, accessibility criteria, representative usability tasks, the expected growth scenario and recovery limits. The team would document the agreed targets in the acceptance checks and retain the results after testing.
+
+| Quality Area | Evidence or Decision to Confirm |
+|---|---|
+| Accessibility (NFR19) | Applicable WCAG 2.2 AA criteria ([B06](https://www.w3.org/TR/WCAG22/)); manual keyboard, screen-reader and contrast checks where relevant. |
+| Usability (NFR8–9) | Representative driver and operator tasks; agree task success and acceptable usability issues. |
+| Recovery (NFR20) | Agree recovery time and acceptable data loss; verify preservation and reconciliation of confirmed records. |
+| Scale (NFR14) | Agree expected users, facilities and devices; run load and scale tests. |
+| Compatibility (NFR10–11) | Approve the device, operating-system and browser matrix; record tested combinations. |
+
+Together, these checks give the team a clear basis for release testing. Appendix A summarizes the functional and non-functional requirements.
 
 ### 8.3 Communication Management Plan
 
@@ -1675,38 +1761,31 @@ N = 9
 
 That gives us 36 possible connections between the core team members. If the team gets bigger or smaller, I would redo the calculation. The external Product Owner and other stakeholders are not included in the nine core employees.
 
-The team is Alice (PM), Bob (Architect), Carol (Backend), Dan (Mobile), Frank (IoT Integration), Grace (QA and Security), Emma (Web), Henry (Mapping) and Isabel (Payments), as assigned in Section 9.
-
 #### 8.3.2 Different Updates for Different People
 
 I don't think everyone needs the same update. If Stripe stops taking payments, the sponsor would probably want to know if drivers can still book, if money is being affected and whether our schedule changes. Whoever is fixing it needs the actual error, what failed, and what we have already tried. It's the same problem, but different people need different details. We should write down decisions in the planning workbook or Teams so we aren't looking through old messages later.
 
 #### 8.3.3 Communication Schedule
 
-This is the communication schedule I would use. The urgent-response target applies during agreed working hours, so the team would still need to decide how to handle problems outside those hours.
+This is the communication schedule I would use. The urgent-response target applies during agreed working hours; the team would still need to decide how to handle problems outside those hours.
 
 | Activity | When | Channel | Responsible | Audience and purpose |
 |---|---|---|---|---|
-| Daily team check-in | Each workday during a sprint, up to 15 minutes | Microsoft Teams and Excel | Alice | Quick update on what we finished, what is next and where somebody is stuck. Update the backlog afterward. |
+| Daily team check-in | Each workday during a sprint, up to 15 minutes | Microsoft Teams and Excel | Development team; Alice facilitates as needed | Coordinates progress toward the sprint goal, identifies blockers and adapts the daily plan. |
 | Sprint planning | Start of each sprint | Teams and Excel | Alice / Product Owner | Pick the sprint goal, decide what fits and check which tasks depend on others. |
-| Sprint review and retrospective | End of each sprint | Teams and Excel | Alice / Product Owner | Show what got finished, hear feedback and talk about what to improve next sprint. |
+| Sprint review | End of each sprint | Teams and Excel | Alice / Product Owner | Show completed work and gather feedback. |
+| Sprint retrospective | End of each sprint | Teams and Excel | Alice | Discuss how the team can improve its work. |
 | Weekly stakeholder report | Weekly | Microsoft Teams | Alice | Let the sponsor and facility contacts know how the schedule, costs and major problems are looking. Include decisions and due dates. |
 | Risk and quality review | Weekly and before release | Teams, Excel and GitHub | Grace | Check open risks, bugs and test results with the project manager. |
 | Technical decisions and code reviews | With each proposed change | GitHub | Relevant lead | Leave comments, test results and the reason for changes where the team can find them. |
 | Urgent escalation | Immediately when detected | Teams call or alert, plus issue record | Risk owner and Alice | Explain what we know, who is working on it and when the next update is coming. Aim for a response within 15 minutes during coverage. |
 | Weekly course update | According to assignment deadline | MS Teams recording and Canvas | Student / Project Manager | Share the course progress recording as required by the instructor. |
 
-### 8.4 References
-
-The existing provider and payment security references are consolidated in Appendix B.
-
 ## 9. Resource Allocation and Cost Management
 
 ### 9.1 Resource Management Plan
 
-Developing the Smart Parking Platform will require resources, because the application is not limited to a mobile interface. The system also has to manage parking reservations, process payments, update parking availability, and communicate with external parking equipment. These components have technical requirements, but they also depend on each other.
-
-For this project, $oftware ¢orp. will operate with a 9 member core team. Each member is assigned a role based on the work identified in the SRS, the 20 use cases, and the existing Work Breakdown Structure. The goal is to have clear ownership of the work, while still allowing team members to support one another when development tasks overlap. The proposed schedule covers 12 weeks, divided into 3 periods of 4 weeks. Not every team member will be needed for the same number of hours. Some responsibilities are more concentrated during planning, while others increase as the project moves into development and testing. This is considered in the resource allocation and cost estimates.
+The platform needs a team with skills in mobile and web development, databases, payments, mapping, garage equipment and testing. I based the proposed nine-person team on the requirements and work breakdown structure. Team members would coordinate where their responsibilities overlap.
 
 #### 9.1.1 Project Team Composition
 
@@ -1722,19 +1801,7 @@ For this project, $oftware ¢orp. will operate with a 9 member core team. Each m
 | Henry Davis | Mapping & Location Services Engineer | GPS, interactive maps, navigation and mapping API integration |
 | Isabel Clark | Payment Integration Engineer | Stripe integration, payment verification, refunds and reconciliation |
 
-Alice Morgan is assigned as the Project Manager and will oversee the project's overall progress, making sure development stays within the established schedule and budget. She will also handle stakeholder communication, review project risks, and coordinate with the team when issues come up. If a task is delayed or requires additional resources, Alice will need to determine how that affects the remaining work before making adjustments.
-
-Bob Carter will serve as the Lead Solutions Architect. His responsibilities include the system architecture, database design, and establishing how the mobile application, web application, backend, and external services will communicate with one another. A lot of the development work depends on these decisions, so the architecture needs to be established early to avoid having to make major changes later in the project.
-
-Carol Reed is responsible for backend development, which includes managing the reservation process, temporary parking holds, payment verification, and QR credential generation. These functions are closely connected, and an issue with one can affect the others.
-
-Dan Brooks will handle the mobile application and the interfaces drivers will use to interact with the platform. This includes account registration, searching for available parking, navigation, and managing reservations. Dan will work closely with Carol because the information displayed in the application needs to match what is actually being processed by the backend.
-
-Frank Ellis will be responsible for the hardware and IoT software integration. His work involves connecting the platform to supported parking sensors, QR scanners, and gate controllers, as well as verifying that information is being communicated correctly. Frank's responsibilities are specifically related to the software interfaces and making sure they work with the external hardware.
-
-Grace Bennett is assigned as the QA and Security Engineer. She will review the application's functionality, identify defects, and conduct security and performance testing throughout development. Testing should not be something the team waits to do at the end, especially with the reservation and payment functions.
-
-Emma Wilson will lead the web application. Henry Davis will work on the mapping and location services and support Dan with the navigation experience. Isabel Clark will handle Stripe, refunds and payment reconciliation, and work with Carol to make sure the reservation and payment records match.
+Alice would coordinate the schedule, budget, risks and stakeholder communication. Bob would review architecture early. Carol, Dan and Isabel would coordinate reservations and payments; Emma, Henry and Frank would coordinate facility information, maps and equipment. Grace would review acceptance checks throughout development.
 
 | Development Team | Lead | Supporting Personnel |
 |---|---|---|
@@ -1746,26 +1813,32 @@ Emma Wilson will lead the web application. Henry Davis will work on the mapping 
 | Quality Assurance & Testing | Grace | All technical leads |
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"background":"#FFFFFF","primaryColor":"#EAF2F8","primaryTextColor":"#17324D","primaryBorderColor":"#5B8EAD","lineColor":"#526F82","secondaryColor":"#EAF4F2","tertiaryColor":"#FFF3DB","fontFamily":"Arial, sans-serif","fontSize":"16px"}}}%%
 flowchart TD
-    S[Executive Management / Sponsor] --> A[Alice Morgan - Project Manager]
-    PO[Product Owner - Garage Representative] -. Priorities and feedback .-> A
-    A --> B[Bob Carter - Architecture]
-    A --> F[Frank Ellis - Equipment Integration]
-    A --> M[Mobile - Dan]
-    A --> W[Web - Emma]
-    A --> API[Backend - Carol]
-    A --> L[Mapping - Henry]
-    A --> P[Payments - Isabel]
-    A --> Q[QA and Testing - Grace]
+    S["Executive Management / Sponsor"] --> A["Alice Morgan<br/>Project Manager"]
+    PO["Garage Representative<br/>Product Owner"] -. Priorities and feedback .-> A
+    A --> ARCH["Architecture and facility integration<br/>Bob Carter — Solutions Architect<br/>Frank Ellis — Hardware and IoT"]
+    A --> DEV["Product development — five teams<br/>Mobile: Dan Brooks<br/>Web: Emma Wilson<br/>Backend/API: Carol Reed<br/>Mapping: Henry Davis<br/>Payments: Isabel Clark"]
+    A --> QA["Quality assurance and testing<br/>Grace Bennett"]
+    classDef executive fill:#17324D,color:#FFFFFF,stroke:#17324D,stroke-width:2px
+    classDef governance fill:#F2F5F8,color:#17324D,stroke:#8FA4B7,stroke-width:1.5px
+    classDef manager fill:#DCEAF5,color:#17324D,stroke:#5B8EAD,stroke-width:2px
+    classDef team fill:#EAF4F2,color:#17324D,stroke:#5E9B8B,stroke-width:1.5px
+    classDef quality fill:#FFF3DB,color:#4A3410,stroke:#D8A33D,stroke-width:1.5px
+    class S executive
+    class PO governance
+    class A manager
+    class ARCH,DEV team
+    class QA quality
 ```
 
-*Figure 15. Proposed organizational structure and six development teams.*
+<sub>**Figure 14.** Proposed reporting structure; the five product teams and quality team are shown by lead.</sub>
 
 The Product Owner is a representative of the participating garage and is not a tenth paid member of the core team. Alice coordinates the project and facilitates Scrum. Bob and Frank support the development teams where their work overlaps.
 
 #### 9.1.2 Percentage Allocations
 
-I calculated each person's allocation against 12 weeks at 40 hours per week, or 480 available hours. This shows the share of that person's time assigned to the project, not their share of the total project hours. Actual availability still needs confirmation. I also calculated the allocation after excluding November 26 and 27, giving us 58 workdays or 464 nominal work hours per full-time employee.
+I calculated each person's allocation against 12 weeks at 40 hours per week (480 hours), then recalculated it after excluding November 26 and 27 (464 hours). These percentages show the share of each person's available time assigned to the project. Actual availability still needs confirmation.
 
 | Team Member | Project Hours | Average Hours per Week | Allocation (480 hrs) | Holiday-adjusted Allocation (464 hrs) |
 |---|---:|---:|---:|---:|
@@ -1784,7 +1857,7 @@ Those hours include meetings, reviews, testing, and handover, not just developme
 
 #### 9.1.3 Planned Hours by Sprint
 
-I divided the approved labor hours among the sprints according to where each person is needed. This is a proposed allocation, not actual time worked or a conversion of story points into hours. Sprints 1–5 have 10 workdays and Sprint 6 has 8 workdays.
+I divided the labor hours among the sprints based on when each person is needed. Hours show expected workload, while story points remain a separate effort estimate. Sprints 1–5 have 10 workdays; Sprint 6 has 8.
 
 | Team Member | S1 | S2 | S3 | S4 | S5 | S6 | Total |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1799,11 +1872,11 @@ I divided the approved labor hours among the sprints according to where each per
 | Isabel Clark | 45 | 35 | 50 | 40 | 20 | 10 | 200 |
 | **Total** | 302 | 295 | 327 | 233 | 228 | 155 | **1,540** |
 
-I would check the effort needed for individual stories with the technical leads before committing the sprint. The largest concerns are Carol and Emma's work in Sprint 2, the physical equipment tests in Sprint 3 and Grace's final acceptance review. Alice can request additional hours or move lower priority work if the team cannot fit the planned work into these allocations. The funding estimate stays provisional until that review.
+Before each sprint, I would ask the technical leads to review the hours needed for assigned work, meetings, reviews and testing. Alice would compare them with each person's availability. If the work does not fit, we would move lower-priority tasks, arrange support or request an approved budget or schedule change.
 
 ### 9.2 Responsibility Assignment Matrix
 
-The RACI matrix will be used to identify who is completing each major deliverable and who has final accountability for it.
+The RACI matrix shows who completes each major deliverable and who is accountable for it.
 
 - Responsible (R): Performs the actual work.
 - Accountable (A): Owns the deliverable and approves completion.
@@ -1828,17 +1901,17 @@ The RACI matrix will be used to identify who is completing each major deliverabl
 | Schedule, Budget, Risks, and Changes | A/R | C | C | C | C | C | C | C | C |
 | Closure, Handover, and Maintenance Proposal | A/R | R | C | C | C | C | C | C | C |
 
-The RACI shows accountability within the core team. The Product Owner reviews business requirements and the sponsor makes the final project authorization and acceptance decisions.
+The matrix covers internal project work. The sponsor and garage representative would make the final acceptance decision after reviewing evidence from Grace and the technical leads.
 
 #### 9.2.2 Coordination of Responsibilities
 
-The matrix establishes the ownership, but different deliverables still depend on work done by other team members. For example, Isabel is accountable for the Stripe payment integration however, Dan needs to also work on the mobile payment interface so that drivers can complete checkout and receive confirmation. Grace will need to verify that the payment process handles unsuccessful transactions correctly and does not expose sensitive information.
+Some work will require several people to coordinate. Isabel is accountable for the Stripe integration, but she would work with Dan on mobile checkout and Carol on reservation and payment records. Grace would test successful, failed and unconfirmed payments.
 
-Another dependency is with parking sensors and gate controllers. Frank is accountable for the software interface with the external equipment, while Carol is responsible for how the backend processes information and updates the parking session. Alice will monitor dependencies through the project schedule and backlog. If one task is delayed, the team will need to determine if the delay affects other work packages before making changes to the schedule.
+Frank and Carol would also coordinate the garage equipment and backend updates to parking sessions. Alice would monitor these dependencies and review schedule impacts if a task is delayed.
 
 ### 9.3 Resource Cost Estimation
 
-The cost estimates are based on the resources that are needed to complete the project over the 12-week period. A bottom-up approach is used to estimate the labor costs by role, and then by the infrastructure and development expenses needed. The hourly rates and estimated hours represent the planning assumptions and they provide a basis for estimating the project costs and can be adjusted if scope changes. A top-down review will also be performed to compare the total estimate with the overall project schedule and expected work.
+I estimated labor costs by multiplying each person's planned hours by their hourly rate, then added infrastructure and development expenses. These estimates are a starting budget. I would review work-package hours with the technical leads and update the estimate if scope or resource needs change.
 
 #### 9.3.1 Labor Cost Breakdown
 
@@ -1859,20 +1932,20 @@ The total estimated labor requirement is 1,540 hours, with a cost of $98,400. Th
 
 #### 9.3.2 Non-Labor and Infrastructure Costs
 
-The platform will also require infrastructure and external services. The proposed design uses existing cloud infrastructure and supported third-party APIs.
+The platform will also need infrastructure and outside services.
 
 | Expense Category | Estimated Cost | Description |
 |---|---:|---|
-| Cloud Infrastructure | $1,800 | Hosting, database services, caching, monitoring, and testing environments |
+| Cloud Infrastructure | $1,800 | Application hosting, database services, monitoring, and testing environments |
 | Third-Party APIs and Developer Tools | $1,200 | Mapping API usage, developer accounts, messages and estimated external service charges |
 | Security and Testing Tools | $1,000 | Vulnerability assessments, automated analysis, and performance testing resources |
 | Total Non-Labor Cost | $4,000 | |
 
-Cloud infrastructure will support the backend services, application data, and communication between system components. External APIs will support functions such as payment processing and navigation. I kept the $4,000 allowance for development planning, but I would confirm provider quotes, expected test usage and the availability requirements before approving it. Live parking transaction fees and physical equipment are not included in the development budget and would need to be agreed with the operator.
+I estimated $4,000 for cloud services, external APIs and testing tools. Before approving it, I would check provider prices, expected test usage and the availability requirements. Live parking transaction fees and physical equipment are not included and would need to be discussed with the operator.
 
 #### 9.3.3 Contingency Reserve
 
-A contingency reserve is included to account for risks that could increase project costs. Section 8 identified several risks and the budget should account for the possibility that additional testing, development effort, or infrastructure resources could become necessary.
+The risk register identifies issues that could require more time, services or testing. I included a 12% contingency reserve to help cover those possible costs.
 
 The proposed reserve is 12% of direct project costs.
 
@@ -1888,11 +1961,11 @@ $102,400 × 12% = **$12,288**
 
 $102,400 + $12,288 = **$114,688**
 
-Alice should review any request for additional funding against the risk register and project budget. Additional funding should only be approved after the cause and expected impact have been reviewed. In this plan the contingency is held separately from the assigned work budget. If approved use of the reserve changes the performance baseline, I would document the change. A separate management reserve has not been estimated.
+Alice would review contingency requests against the risk register and project budget. Any spending that changes the performance baseline would go through change control. The contingency is separate from the assigned work budget.
 
-### 9.4 Project Budget and Monthly Cash Flow
+### 9.4 Project Budget and Four-Week Cash Flow
 
-The estimated direct cost of the Smart Parking Platform is $102,400. With the contingency reserve, the total proposed project funding requirement is $114,688.
+The budget summary below shows the $102,400 direct-cost baseline and the separate contingency reserve.
 
 #### 9.4.1 Project Budget Summary
 
@@ -1906,22 +1979,22 @@ The estimated direct cost of the Smart Parking Platform is $102,400. With the co
 | Contingency Reserve (12%) | $12,288 |
 | **Total Proposed Funding** | **$114,688** |
 
-The $102,400 will be used as the initial budget baseline for tracking project performance. The contingency reserve will only be used when additional expenses are approved.
+The contingency reserve would be used only after additional expenses are approved.
 
-#### 9.4.2 Monthly Cash Flow Schedule
+#### 9.4.2 Four-Week Cash Flow Schedule
 
-The project is planned for 12 weeks. Month 1, Month 2, and Month 3 below mean three four-week planning periods, rather than calendar months: September 14–October 9, October 12–November 6, and November 9–December 4. They match the schedule in Section 6. The amounts are planned costs, not recorded spending.
+The project is planned for 12 weeks. These three four-week periods are September 14–October 9, October 12–November 6, and November 9–December 4. They match the schedule in Section 6. The amounts are planned costs, not recorded spending.
 
-| Expense Category | Month 1 | Month 2 | Month 3 | Total |
+| Expense Category | Foundation (09/14–10/09) | Core Development and Integration (10/12–11/06) | Operational Features, Testing and Release (11/09–12/04) | Total |
 | --- | --- | --- | --- | --- |
 | Labor | $38,760 | $35,750 | $23,890 | $98,400 |
 | Infrastructure, APIs, and Tools | $1,000 | $1,600 | $1,400 | $4,000 |
-| **Monthly Total** | $39,760 | $37,350 | $25,290 | **$102,400** |
+| **Period Total** | $39,760 | $37,350 | $25,290 | **$102,400** |
 | **Cumulative Total** | $39,760 | $77,110 | $102,400 | — |
 
-The proposed hours below explain how the labor estimate fits those periods. Applying the hourly rates gives $38,760, $35,750 and $23,890 in labor costs.
+The hours below show how each person's proposed sprint allocation groups into these four-week periods. Applying the hourly rates gives the labor costs shown above.
 
-| Team Member | Month 1 Hours | Month 2 Hours | Month 3 Hours | Total |
+| Team Member | Period 1 Hours | Period 2 Hours | Period 3 Hours | Total |
 | --- | --- | --- | --- | --- |
 | Alice Morgan | 40 | 40 | 40 | 120 |
 | Bob Carter | 60 | 20 | 20 | 100 |
@@ -1934,45 +2007,45 @@ The proposed hours below explain how the labor estimate fits those periods. Appl
 | Isabel Clark | 80 | 90 | 30 | 200 |
 | **Total** | 597 | 560 | 383 | **1,540** |
 
-**Month 1 — Planning and Architecture**
+**Period 1 — Foundation**
 
 Alice and Bob will focus on planning, system architecture, and database design. Carol, Dan, Henry and Isabel will begin setting up the backend, mobile application, mapping and payment functions. Emma will begin the operator access and facility setup work.
 
-**Month 2 — Core Development**
+**Period 2 — Core Development and Integration**
 
 The team will connect and test the reservation, payment, entry, exit and session features. Frank will connect garage entry and live occupancy after the initial sensor setup. Emma will also work on the operator features and Isabel will handle refunds and overstay charges.
 
-**Month 3 — Integration and Testing**
+**Period 3 — Operational Features, Testing and Release**
 
 Frank and Grace will finish the hardware checks, security review, and testing. The remaining work includes the last reports, defect fixes, deployment preparation, and handover. These period allocations are a planning estimate. The work package hours still need to be reviewed by the technical leads before committing resources.
 
 ### 9.5 Earned Value Management (EVM)
 
-EVM will help us track whether the project is on schedule and within budget. Instead of only looking at completed tasks, we will compare the work planned, the work actually completed, and how much we spent.
+I would use Earned Value Management to compare the work planned, the work completed and the money spent.
 
 #### 9.5.1 EVM Baseline and Planned Value
 
-The initial **Budget at Completion (BAC) is $102,400**, excluding the separately held contingency reserve.
+I developed a planned-value baseline for each sprint. I estimated labor using the proposed hours and rates, and divided non-labor costs across each four-week period. This non-labor timing is provisional. The initial Budget at Completion (BAC) is $102,400, excluding the separate $12,288 contingency. Any use of contingency would follow change control.
 
-| Milestone | Cumulative Planned Value (PV) | Expected Work |
-|---|---:|---|
-| Month 1 | $39,760 | Requirements, architecture, core driver functions and facility setup |
-| Month 2 | $77,110 | Entry, exit, session management, pricing and core reports |
-| Month 3 | $102,400 | Final reports, integration, testing and deployment |
+| Sprint End | Labor | Non-Labor* | Sprint PV | Cumulative PV |
+|---|---:|---:|---:|---:|
+| S1 — 09/25 | $19,760 | $500 | $20,260 | $20,260 |
+| S2 — 10/09 | $19,000 | $500 | $19,500 | $39,760 |
+| S3 — 10/23 | $20,875 | $800 | $21,675 | $61,435 |
+| S4 — 11/06 | $14,875 | $800 | $15,675 | $77,110 |
+| S5 — 11/20 | $14,340 | $700 | $15,040 | $92,150 |
+| S6 — 12/04 | $9,550 | $700 | $10,250 | $102,400 |
+| **Total** | **$98,400** | **$4,000** | **$102,400** | **$102,400** |
 
-```mermaid
-xychart-beta
-    title "Cumulative Planned Value (USD)"
-    x-axis [Start, Month1, Month2, Month3]
-    y-axis "USD" 0 --> 110000
-    line [0, 39760, 77110, 102400]
-```
+*The non-labor split is proposed and should be confirmed against when services and tools are expected to be incurred. The table preserves the existing period totals.*
 
-*Figure 16. Proposed Planned Value curve. No actual cost or earned value is shown because no actual development results are available.*
+![Cumulative planned value by sprint](images/planned_value.png)
+
+<sub>**Figure 15.** Proposed cumulative planned value by sprint, excluding separately held contingency.</sub>
 
 #### 9.5.2 EVM Performance Measurements
 
-We will use the following measurements to track project performance.
+I would use these measures to track project performance.
 
 | Metric | Formula | What It Tells Us |
 |---|---|---|
@@ -1985,13 +2058,15 @@ We will use the following measurements to track project performance.
 | Cost Performance Index (CPI) | EV / AC | Cost efficiency |
 | Estimate at Completion (EAC) | BAC / CPI | Estimated final project cost |
 
-For SPI and CPI, **1.0 means we are on target**. Below 1.0 means we are behind schedule or over budget, depending on the metric. Above 1.0 indicates better performance than planned.
+For SPI and CPI, **1.0 is on target**. Below 1.0 indicates a schedule or cost problem; above 1.0 is better than planned.
 
 For our project:
 
 **EAC = $102,400 / CPI**
 
-This estimates the final cost if spending continues at the same rate compared with completed work. I would calculate EV from the budget assigned to work that has been accepted, rather than convert story points into dollars. I will calculate these measures once completed-work and spending records are available. If the denominator is zero, the ratio cannot be calculated yet.
+This estimates the final cost if spending continues at the same rate relative to completed work. I would calculate EV from the budget for accepted work, not convert story points into dollars. These measures can be calculated once actual completion and spending records are available. SPI is undefined when PV is zero, CPI when AC is zero, and EAC when CPI is zero.
+
+Before development, I would assign a planned budget to each work package or measurable deliverable using its estimated labor and share of non-labor costs. The work-package budgets should add up to the project baseline. I would use a documented 0/100 rule for small deliverables and weighted acceptance milestones for longer ones. I would record earned value only after the work meets its acceptance requirements.
 
 #### 9.5.3 Performance Monitoring and Corrective Actions
 
@@ -1999,9 +2074,11 @@ Alice will review the project's SPI and CPI every two weeks.
 
 | Status | SPI / CPI | Action |
 |---|---|---|
-| Green | Both ≥ 0.95 | Continue as planned |
-| Yellow | Either ≥ 0.85 and below 0.95, with neither below 0.85 | Review delays, costs, and resources |
-| Red | Either below 0.85 | Investigate the problem and create a recovery plan |
+| Green | Both ≥ 0.95 | Continue as planned; a value above 1.0 is favorable. |
+| Yellow | Either ≥ 0.85 and below 0.95, with neither below 0.85 | Review delays, costs, and resources. |
+| Red | Either below 0.85 | Investigate the problem and create a recovery plan. |
+
+I would use these ranges to decide when the project needs closer review or corrective action. A 0.95 value is a review threshold, not the target; an index above 1.0 is favorable.
 
 For example, if backend development is delayed, Alice will review the affected tasks with Carol and Bob to determine what needs to change. If spending is higher than expected, we will review expenses before approving additional funds.
 
@@ -2009,25 +2086,19 @@ Any changes to the budget or project scope will follow the change management pro
 
 ### 9.6 Resource and Cost Management Controls
 
-Alice will monitor project resources and expenses using the existing WBS, Gantt chart, backlog, and risk register.
-
-The team will track assigned work, compare actual expenses with the budget, review project delays, and document approved changes. Major issues will be communicated during stakeholder updates. Before approving the revised estimates, Alice should also check the work needed during Sprint 2, the availability of the technical leads and the amount of time left for integration testing.
+Alice would compare work-package assignments and recorded costs with the approved WBS, schedule, budget and RACI. Changes to scope, funding or dates would follow change control.
 
 ### 9.7 Summary
 
-The Smart Parking Platform will use nine core team members with assigned responsibilities. The project is estimated at **1,540 labor hours and $102,400 in direct costs**.
-
-With the **12% contingency reserve of $12,288**, the total proposed funding is **$114,688**.
-
-The RACI matrix identifies who is responsible for each deliverable, while the monthly budget and EVM measurements will help us track project costs and progress throughout development.
+The proposed baseline is 1,540 labor hours and $102,400 in assigned direct costs, with a separate $12,288 contingency reserve and $114,688 in total proposed funding. Section 9.1.1 identifies the team; Section 9.2.1 assigns internal responsibilities.
 
 ## 10. Team Governance and Stakeholder Management
 
-In this section, I looked at who is involved in the Smart Parking Platform, how the project will be managed, and how our team will work together. Since the platform involves drivers, garage operators, developers, and outside services, it's important that everyone understands their role and knows what to expect.
+This section identifies the people involved in the project, how decisions would be made and how the team would work together.
 
 ### 10.1 Stakeholder Analysis (Power–Interest Grid)
 
-I used the Power–Interest Grid to organize stakeholders based on how much influence they have over the project and how interested they are in its success.
+I used the Power–Interest Grid to group stakeholders by their influence and interest in the project.
 
 | Stakeholder | Power | Interest | Primary Needs | Engagement |
 |---|---|---|---|---|
@@ -2046,22 +2117,17 @@ I used the Power–Interest Grid to organize stakeholders based on how much infl
 | Mapping and equipment service providers | High | Low | Compatible, reliable integration | Technical review |
 | Surrounding community / general public | Low | Low | Traffic and congestion | Monitor feedback |
 
-| Power / Interest | Low Interest | High Interest |
-|---|---|---|
-| **High Power** | **Keep Satisfied:** City transportation departments, third-party payment providers, mapping and equipment providers | **Manage Closely:** Operators, administrators, finance personnel, executive management, Project Manager and Product Owner |
-| **Low Power** | **Monitor:** Surrounding community, general public | **Keep Informed:** Drivers, mobile application users, garage attendants, development team |
+![Stakeholder power interest grid](images/stakeholder_power_interest_grid.png)
 
-*Figure 17. Proposed stakeholder power–interest grid.*
+<sub>**Figure 16.** Proposed stakeholder classifications by power and interest.</sub>
 
-Not everyone needs the same kind of updates. Executive management and the project sponsor will want to know how the budget, schedule, and major risks are looking. Drivers are more concerned about whether they can actually find parking, make a payment, and enter the garage without problems. The mobile application users also have needs related to the application itself, such as ease of use and notifications.
-
-For communication, I would follow the plan from Section 8. Management would receive weekly progress updates, developers would have regular check-ins, and garage operators would be involved when we need their input on facility requirements or equipment integration. The placements are planning assumptions; I would revisit the grid if a stakeholder's involvement or influence changes.
+I placed garage operators and the sponsor in the high-power, high-interest group because they approve business priorities and funding. Drivers and attendants have high interest because the platform affects their day-to-day experience. City departments and external providers may have significant influence over compliance and integrations. I would revisit these classifications if their involvement changes.
 
 For this course project, the instructor is an academic stakeholder because the instructor evaluates the assignment and receives course updates. The instructor is separate from the fictional business organization.
 
 ### 10.2 Project Charter
 
-The Project Charter explains why we're developing the Smart Parking Platform, what we want to accomplish, and the resources we expect to need.
+The Project Charter summarizes why the platform is needed, what the project would deliver and which resources it would require.
 
 | Item | Description |
 |---|---|
@@ -2070,7 +2136,7 @@ The Project Charter explains why we're developing the Smart Parking Platform, wh
 | Project Sponsor | Executive Management (Proposed) |
 | Product Owner | Designated garage-operator representative |
 | Business Need | Drivers need an easier way to find and reserve parking, while garage operators need better ways to manage availability and revenue. |
-| Project Goal | Develop a mobile app and operator portal that connect parking availability, reservations, Stripe payments, QR entry and exit, and garage management. |
+| Project Goal | Develop a mobile app and operator portal that connect parking availability, reservations, Stripe payments, QR entry and verified vehicle exit, and garage management. |
 | Project Scope | The 20 use cases from Section 5, including driver functions, facility operations, automated services and lifecycle management. |
 | Out of Scope | Physical hardware manufacturing, installation and maintenance, municipal ticket enforcement, valet staffing and a separate driver website. |
 | Project Duration | 12 weeks; September 14–December 4, 2026 planning scenario |
@@ -2079,52 +2145,41 @@ The Project Charter explains why we're developing the Smart Parking Platform, wh
 | Contingency Reserve | $12,288 |
 | Total Proposed Funding | $114,688 |
 | Initial Rollout | One participating garage |
+| Success Criteria | Required functionality, security, accessibility and integration checks pass; operator and sponsor review the evidence; release-blocking defects are resolved. |
 
-The sponsor would need to approve this charter before authorizing the project. The schedule and milestones are in Section 6, and I would use the planning workbook to compare actual progress with those targets. Alice will be responsible for managing the schedule, budget, and resources, while major changes to the project will need approval from executive management.
+The sponsor would need to approve this charter before authorizing the project. The schedule and milestones are in Section 6. If authorized, Alice would manage the schedule, budget and resources, while major changes to the project would require sponsor approval.
 
-I also want to make sure we're not measuring success only by whether the project is finished on time. The platform needs to work properly. That means drivers shouldn't be charged twice, parking availability needs to be accurate, and garage entry and exit need to be secure. The quality targets from Section 8 will help us measure that.
+Success would include more than meeting the schedule. The platform would need to prevent duplicate charges, report verified parking availability, and secure garage entry and exit. The proposed quality targets in Section 8 would provide measures for acceptance.
 
 ### 10.3 Team Charter
 
-The Team Charter explains how our team plans to work together. We will use the same nine-member team and responsibilities established in Section 9.
+The Team Charter describes how the proposed team would work together. It uses the same nine team members and responsibilities listed in Section 9.
 
 #### 10.3.1 Team Roles
 
-| Team Member | Role |
-|---|---|
-| Alice Morgan | Project Manager |
-| Bob Carter | Lead Solutions Architect |
-| Carol Reed | Senior Backend Developer |
-| Dan Brooks | Lead Mobile Developer |
-| Frank Ellis | Hardware & IoT Integration Specialist |
-| Grace Bennett | QA & Security Engineer |
-| Emma Wilson | Lead Web Developer |
-| Henry Davis | Mapping & Location Services Engineer |
-| Isabel Clark | Payment Integration Engineer |
-
-Alice will also facilitate Scrum. The Product Owner is a garage-operator representative who prioritizes the backlog and reviews whether the work meets the business needs. The technical leads coordinate their assignments, Bob reviews architectural decisions, and Grace reviews the acceptance checks.
+The nine core team members and six development teams are listed in Section 9.1.1. Alice would facilitate Scrum, and the garage representative would act as Product Owner. The technical leads would coordinate their assignments, Bob would review architectural decisions, and Grace would review the acceptance checks.
 
 #### 10.3.2 Team Agreements
 
-Our team will use Agile and Scrum to organize the work. We plan to work in six two-week sprints, have 15-minute daily check-ins through Microsoft Teams, and use Excel to keep track of revised planning assignments and progress. GitHub will be used for code changes and reviews.
+I would use Scrum to organize the work into six two-week sprints, with 15-minute daily check-ins on Microsoft Teams. Excel would track planning assignments and progress; GitHub would be used for code changes and reviews.
 
-I think one of the most important things is that everyone communicates when something isn't going as planned. If Isabel is having problems with payment processing, Carol and Dan need to know because it could affect the reservation and mobile checkout process. The same goes for Frank's garage integrations and Grace's testing.
+I would expect team members to communicate when work is blocked or a decision affects another team. If payment processing were delayed, Carol and Dan would need to know because it could affect reservations and mobile checkout. The same applies to Frank's garage integrations and Grace's testing.
 
 I also want the team to be comfortable asking questions and bringing up mistakes. It's better to find out that something isn't working early than to discover it right before a release.
 
 #### 10.3.3 Leadership and Conflict Resolution
 
-I would use a collaborative leadership approach where everyone has a chance to contribute ideas and explain their concerns. At the same time, some situations need a quicker decision, especially when security or payments are involved.
+I would use a collaborative leadership approach so team members can raise ideas and concerns. Some situations, especially those involving security or payments, may need a quick decision.
 
 For example, if Stripe stops working right before a release, Isabel, Carol and Bob would investigate the problem and explain what can be done. Alice would then look at how the issue affects the schedule and decide whether the release needs to be delayed. I wouldn't want the team to push something out just to meet a deadline if it could cause problems for drivers.
 
 Technical disagreements would first be discussed with Bob, while Alice would handle issues involving the schedule, resources, or budget. We would also document important decisions in the planning workbook or Teams so everyone knows what was agreed on.
 
-Overall, I want the team to have clear responsibilities, communicate with each other, and be able to adjust when something doesn't go as planned. The goal is to finish the Smart Parking Platform while making sure we're delivering something that actually works.
+I want the team to have clear responsibilities, communicate openly and adjust when something does not go as planned. Meeting the schedule matters, but the platform also needs to work safely for drivers and operators.
 
 ### 10.4 Change Control
 
-I would record the requested change, why it is needed, and which requirements, costs, dates and risks are affected. Alice and Bob would review the impact with the Product Owner. Changes to the agreed scope, funding or schedule baseline would need approval from the sponsor. After approval we would update the requirements, backlog, schedule and budget together, rather than make changes to one section and forget the others.
+I would record the requested change, why it is needed, and which requirements, costs, dates and risks are affected. Alice and Bob would review the impact with the Product Owner. Changes to the agreed scope, funding or schedule baseline would need approval from the sponsor. Once approved, Alice would update affected requirements, backlog, WBS and schedule, budget, risk register, traceability and stakeholder communications.
 
 | Change Record | Information to document |
 |---|---|
@@ -2139,33 +2194,29 @@ I would record the requested change, why it is needed, and which requirements, c
 
 ### 11.1 Executive Summary
 
-For this project, I planned a Smart Parking Platform where drivers could find parking, reserve it, pay, and use a QR code to enter the garage. Operators would have a portal to manage their facilities. I also included what happens when a driver cancels a reservation, overstays or leaves the garage.
-
-I completed the requirements and project planning sections, including the backlog, schedule, risks, budget, and team responsibilities. The proposed funding is $114,688 including contingency. This closes the planning portion, since development and testing haven't been confirmed yet.
+The project includes 20 use cases, a 57-story backlog, 29 work packages, documented risks, team responsibilities and a closure approach. The budget totals $114,688, including a separate contingency reserve.
 
 ### 11.2 Achievements and Shortfalls
 
-I think the main achievement was getting the different parts organized into a plan. I documented 20 use cases in the revised plan. I originally created a Jira backlog with 48 stories and added nine proposed stories for the parking lifecycle. I also assigned responsibilities and looked at problems like failed payments, outdated sensor information, and gate failures.
-
-The shortfall is that I can't compare the plan to actual results yet. My Jira screenshots show Sprint 1 before it started, so the 49 points are still an estimate. The later sprint assignments are planned, not completed. The revised plan includes refunds, vehicle exits and session completion, but the actual garage policies and equipment still need to be confirmed. The team would review these questions and the workload before development.
+I organized the requirements and delivery approach into 20 use cases, a 57-story backlog and 29 work packages. The backlog includes 48 Jira stories and nine additional lifecycle stories covering cancellations, refunds and parking-session completion. I also assigned responsibilities and documented risks involving payments, stale sensor data and gate operations.
 
 ### 11.3 Lessons Learned
 
-One thing I learned was how a feature that sounds simple can involve several other things. Taking a payment, for example. We also need to know what happens if it times out, if the driver retries, or if the reservation hold expires.
+I learned that a feature that sounds simple can depend on several connected behaviors. A payment flow, for example, needs to account for timeouts, retries and reservation-hold expiry.
 
-I also realized that having the app work doesn't mean the whole process works. If someone pays but can't get through the gate, they still have a problem. That is something I would test early. My FBI Virtual Case File post-mortem reinforced the same lesson: activity does not prove that a feature works. Requirements, changes, and acceptance results need regular review.
+I also learned that a working app does not prove the full process works. A driver who pays but cannot enter the garage still has a problem, so I would test the end-to-end process early. Requirements, changes and acceptance results need regular review.
 
 ### 11.4 Recommendations for Future Projects
 
-Next time, I would plan to start smaller and test the full process at one garage before adding more features. I would also get garage operators involved earlier, because some things are easier to understand when the people using the equipment explain them.
+For a future project, I would start with a smaller release and test the full process at one garage before adding more features. I would involve garage operators earlier to confirm their workflows, policies and equipment constraints.
 
-The estimates helped me get started, but I would use actual sprint results and expenses to adjust the plan as we go. Overall, the planning gives us a starting point. There is still work to review before treating the platform as ready for development.
+I would use sprint results and expenses to adjust estimates and priorities as the work progresses. The team would review scope, workload and technical assumptions at each stage.
 
 ### 11.5 Proposed Maintenance Contract
 
-I would propose a three-month maintenance agreement after the platform passes acceptance and the garage agrees to the handover. This would give us time to monitor the system and address problems before considering more facilities. It is a proposal, not an existing contract, and it is separate from the $114,688 project funding.
+I recommend a three-month maintenance agreement after acceptance and handover. This would give us time to monitor the system and address problems before considering more facilities. The agreement would be separate from the $114,688 project funding.
 
-| Item | Proposal |
+| Item | Details |
 |---|---|
 | Included work | Correct defects, review security updates, monitor payments and sensor connections, check backups, and provide a monthly support report. |
 | Coverage | Monday–Friday, 9 a.m.–5 p.m. Central Time, excluding agreed holidays. No 24-hour staffed support is included. |
@@ -2174,7 +2225,7 @@ I would propose a three-month maintenance agreement after the platform passes ac
 | Exclusions | New features, additional facilities, physical hardware repairs, and services beyond the agreed allowance require a separate estimate. |
 | Review and handover | Review service records monthly. At the end of the term, renew by agreement or hand over current documentation, open issues, and authorized access. |
 
-The proposed monthly fee is **$2,500**, or **$7,500 for three months**.
+The monthly fee would be **$2,500**, or **$7,500 for three months**.
 
 | Support Team Member | Monthly Hours | Estimated Labor Cost |
 |---|---:|---:|
@@ -2192,15 +2243,15 @@ The proposed monthly fee is **$2,500**, or **$7,500 for three months**.
 | Support reserve | | $190 |
 | **Monthly fee** | | **$2,500** |
 
-Hours beyond the allowance need approval before work begins. The proposed availability target applies during the agreed facility operating periods, while the staffed maintenance support is limited to the hours above. Outside those hours, the garage would use its approved local fallback and escalation procedure. If the garage needs 24-hour incident response, we would need to review a separate support agreement and cost estimate.
+Hours beyond the allowance need approval before work begins. The 99.99% target in Section 8 is a system availability goal, separate from maintenance coverage. Support would follow the hours and response targets above; 24-hour incident response would require a separate agreement and cost estimate. Outside staffed hours, the garage would use its local fallback and escalation procedure.
 
 I would consider scaling after reviewing actual demand, support workload, and test results from the first garage. Adding facilities would need another scope, equipment review, and cost estimate rather than using the maintenance fee to cover new development.
 
 ### 11.6 Final Review and Handover
 
-Before handing over the platform, I would review the test results and any remaining issues with the team and garage operator. The handover would include instructions for managing reservations, checking payments, responding to gate failures, and contacting support. Any unresolved issue should have an assigned owner and a clear next step. The sponsor and garage operator would then review whether the platform meets the agreed requirements before accepting it.
+Before handing over the platform, I would review the test results and remaining issues with the team and garage operator. The handover would explain how to manage reservations, check payments, respond to gate failures and contact support. If issues remain, I would assign an owner and deadline and agree whether each must be fixed before release. The sponsor and garage representative would review the evidence and decide whether to accept or defer release.
 
-| Acceptance Item | Proposed Evidence / Owner |
+| Acceptance Item | Evidence / Owner |
 |---|---|
 | Required functionality | Required acceptance checks pass, including verified exit and refunds; Grace and Product Owner review. |
 | Security and reliability | Security review, permissions, transaction integrity and recovery checks completed; Grace and Bob review. |
@@ -2209,74 +2260,41 @@ Before handing over the platform, I would review the test results and any remain
 | Open issues | No unresolved release-blocking defects; remaining issues have an owner, due date and accepted disposition. |
 | Sponsor acceptance | Sponsor and garage representative approve or defer release based on the evidence. |
 
-I would start with one participating garage and monitor reservation accuracy, payments, occupancy, availability and support issues. If a serious payment, access or occupancy issue occurs during deployment, we would pause new bookings, protect existing records, and follow the approved rollback and reconciliation procedure. I would not expand to another garage until we have reviewed how the first one is working.
+I would start with one participating garage and monitor reservation accuracy, payments, occupancy, availability and support issues. If a serious payment, access or occupancy issue occurred during deployment, the team would pause new bookings, protect existing records and follow the approved rollback and reconciliation procedure. I would not recommend expansion until the team had reviewed the first garage's results.
 
-At this stage, I have completed the academic planning portion; development, testing, and operational acceptance still need to be confirmed.
+Appendix A summarizes the requirements behind these acceptance checks.
 
-## Appendix A — Requirements Traceability Matrix
+## Appendix A — Requirements Overview
 
-I used the existing requirements, work packages and stories to connect the work to its proposed acceptance checks. The checks below are planned. No actual test result or completion is recorded.
+The requirements fall into two groups: what the system should do and how well it should work.
 
-### A.1 Functional Requirements
+| Requirement group | Count | Basic coverage |
+|---|---:|---|
+| Functional (FR1-FR33) | 33 | Accounts, parking search and reservations, payments, entry and exit, operator tools, and reports. |
+| Non-functional (NFR1-NFR21) | 21 | Security, privacy, accessibility, usability, compatibility, reliability, recovery, and performance. |
 
-| Requirement | Stakeholder | Use Case | WBS | Backlog Story IDs | Acceptance Check | Status |
-| --- | --- | --- | --- | --- | --- | --- |
-| FR1 | Drivers / mobile users | UC-01 | 1.1.1, 1.5.3 | AUTH-01, AUTH-04, AUTH-06, BE-14 | AT-F01: Create a valid account and linked vehicle; reject duplicate email and invalid input. Test sign-in and recovery. | Planned |
-| FR2 | Drivers / mobile users | UC-01 | 1.1.1 | AUTH-02 | AT-F02: Accept valid unused SMS code; reject expired or reused codes. | Planned |
-| FR3 | Drivers / mobile users | UC-02 | 1.2.1 | UI-01 | AT-F03: Search nearby participating facilities with consent; handle denied location. | Planned |
-| FR4 | Drivers / mobile users | UC-02, UC-09, UC-11 | 1.2.1, 1.4.2 | UI-01, UI-02, UI-16, BE-06 | AT-F04: Display rates, hours, parking types and verified availability; flag stale data. | Planned |
-| FR5 | Drivers / mobile users | UC-03 | 1.2.2 | UI-03, BE-01 | AT-F05: Reserve available time; reject invalid time range or unavailable capacity. | Planned |
-| FR6 | Drivers / mobile users | UC-03, UC-04 | 1.2.2 | UI-03, BE-01, BE-15 | AT-F06: Run concurrent checkout attempts; no overbooking; hold releases once. | Planned |
-| FR7 | Drivers / finance / payment provider | UC-04 | 1.3.1 | UI-04, BE-02 | AT-F07: Process valid payment once; failed payment does not confirm reservation. | Planned |
-| FR8 | Drivers / mobile users | UC-04 | 1.3.1 | UI-05, BE-03 | AT-F08: Issue QR only for confirmed payment; reject tampered or canceled credentials. | Planned |
-| FR9 | Drivers / mobile users | UC-05 | 1.2.3 | UI-06 | AT-F09: Route to the correct facility entrance; show address when routing is unavailable. | Planned |
-| FR10 | Drivers / operators / attendants | UC-06 | 1.4.1 | BE-04 | AT-F10: Validate QR and verify entry; reject expired, replayed or wrong-facility credentials. | Planned |
-| FR11 | Drivers / operators / attendants | UC-06 | 1.4.2, 1.4.1 | UI-16, BE-05, BE-06 | AT-F11: Record confirmed entry once; do not double count reserved and occupied capacity. | Planned |
-| FR12 | Drivers / mobile users | UC-07 | 1.3.2 | UI-07, BE-07 | AT-F12: Extend only when capacity and additional time are available. | Planned |
-| FR13 | Drivers / finance / payment provider | UC-07 | 1.3.2 | UI-07, BE-07 | AT-F13: Charge extension once; preserve original end time if payment fails. | Planned |
-| FR14 | Drivers / mobile users | UC-08 | 1.3.3, 1.5.2 | UI-08, REP-08 | AT-F14: Return only the driver’s own history with the correct status and refund state. | Planned |
-| FR15 | Drivers / mobile users | UC-08 | 1.3.3 | UI-09, BE-13 | AT-F15: Download the correct receipt; prevent access to another driver’s receipt. | Planned |
-| FR16 | Operators / drivers | UC-09 | 1.4.2 | UI-10, UI-11 | AT-F16: Create, read, update and safely delete facility configuration; validate sensor mappings. | Planned |
-| FR17 | Operators / drivers | UC-10 | 1.5.1 | UI-12, BE-11 | AT-F17: Apply valid pricing rules and preserve the accepted reservation quote. | Planned |
-| FR18 | Operators / finance | UC-11 | 1.5.2 | REP-01, REP-02, REP-03, REP-04, REP-05, REP-06, REP-07, REP-10 | AT-F18: Compare occupancy and revenue reports and exports to source records. | Planned |
-| FR19 | Operators / attendants / administrators | UC-12 | 1.4.3 | UI-13 | AT-F19: Block unauthorized overrides; record verified entry or exit assistance. | Planned |
-| FR20 | Operators / attendants / administrators | UC-12 | 1.4.3, 1.5.2 | UI-13, BE-12, REP-06 | AT-F20: Check each override has employee, vehicle, time, reason and result. | Planned |
-| FR21 | Operators / attendants / administrators | UC-13 | 1.5.3 | AUTH-03, AUTH-05, UI-14, BE-16 | AT-F21: Revoke access and deny subsequent protected requests; log the change. | Planned |
-| FR22 | Operators / drivers | UC-14 | 1.6.1, 1.5.2 | BE-08, BE-09, REP-07 | AT-F22: Expire unused reservations after the grace period; release capacity once. | Planned |
-| FR23 | Drivers / mobile users | UC-15 | 1.6.2 | UI-15, BE-10 | AT-F23: Queue warning 15 minutes before expiry and submit within 60 seconds. | Planned |
-| FR24 | Drivers / mobile users | UC-16 | 1.3.4 | LIFE-01 | AT-F24: Cancel eligible unchecked-in reservations; invalidate credentials and release once. | Planned |
-| FR25 | Operators / finance | UC-10, UC-16, UC-19 | 1.5.1, 1.5.4 | UI-12, BE-11, LIFE-02 | AT-F25: Change policies only with authorization and retain the accepted terms. | Planned |
-| FR26 | Drivers / finance / payment provider | UC-17 | 1.3.5 | LIFE-03 | AT-F26: Verify refund eligibility and provider status; prevent duplicate refunds. | Planned |
-| FR27 | Drivers / operators / attendants | UC-18 | 1.4.4 | LIFE-04 | AT-F27: Confirm supported exit events; reject duplicate or unverified exits. | Planned |
-| FR28 | Drivers / operators / attendants | UC-18 | 1.3.3, 1.5.2, 1.4.4 | UI-08, REP-10, LIFE-05 | AT-F28: Close sessions and update occupancy once after verified departure. | Planned |
-| FR29 | Operators / finance | UC-19 | 1.3.6 | LIFE-06 | AT-F29: Apply disclosed overstay rates; do not release capacity at paid-time expiry. | Planned |
-| FR30 | Drivers / finance / payment provider | UC-04, UC-20 | 1.3.1, 1.2.2, 1.5.2, 1.4.5 | BE-02, BE-15, REP-04, LIFE-07 | AT-F30: Reconcile uncertain payments before retrying; compare provider and system records. | Planned |
-| FR31 | Operators / drivers | UC-03, UC-04, UC-14 | 1.2.2, 1.6.1, 1.3.4, 1.4.5 | BE-01, BE-09, BE-15, LIFE-01, LIFE-07 | AT-F31: Release expired 10-minute holds after payment verification; protect pending payments. | Planned |
-| FR32 | Drivers / mobile users | UC-16, UC-17, UC-18, UC-19 | 1.6.2 | LIFE-08 | AT-F32: Send lifecycle status alerts; distinguish provider acceptance from delivery. | Planned |
-| FR33 | Operators / attendants / administrators | UC-20 | 1.4.2, 1.4.5 | UI-16, BE-06, REP-09, LIFE-09 | AT-F33: Require authorized evidence and audit logs for occupancy corrections. | Planned |
+## Appendix B — References
 
-### A.2 Non-Functional Requirements
+These sources support the product comparison in Section 2.5 and the standards and provider checks. I reviewed them on December 2, 2026.
 
-| Requirement | Stakeholder | Use Case | WBS | Backlog IDs / QA Work | Acceptance Check | Status |
-| --- | --- | --- | --- | --- | --- | --- |
-| NFR1 — Authentication | Affected users / technical leads / QA | UC-01, UC-13 | 1.1.1, 1.5.3, 1.8.2 | AUTH-01, AUTH-02, AUTH-03, AUTH-04, AUTH-06 | AT-N01: Attempt unauthenticated requests and returning login; deny invalid or expired tokens. | Planned |
-| NFR2 — Authorization | Affected users / technical leads / QA | UC-13, UC-01, UC-08, UC-09, UC-10, UC-12, UC-06, UC-11, UC-16, UC-19, UC-20 | 1.5.3, 1.3.3, 1.4.2, 1.5.1, 1.4.3, 1.4.1, 1.5.2, 1.5.4, 1.4.5, 1.8.2 | AUTH-03, AUTH-05, AUTH-06, UI-08, UI-09, UI-10, UI-12, UI-13, UI-14, BE-04, BE-13, BE-16, REP-01, REP-03, REP-06, REP-08, LIFE-02, LIFE-09 | AT-N02: Test each web role and facility boundary; deny revoked or unauthorized access. | Planned |
-| NFR3 — Connectivity | Affected users / technical leads / QA | UC-02 | 1.2.1, 1.8.2 | UI-01 | AT-N03: Disconnect network or provider; show unavailable or pending rather than confirmed data. | Planned |
-| NFR4 — Hardware Compatibility | Affected users / technical leads / QA | UC-09, UC-06, UC-20, UC-18 | 1.4.2, 1.4.1, 1.4.5, 1.4.4, 1.8.2, 1.8.1 | UI-11, BE-04, BE-06, REP-09, LIFE-04 | AT-N04: Check supported sensors, scanners and controllers on physical equipment; simulator alone is not acceptance. | Planned |
-| NFR5 — Data Consistency | Affected users / technical leads / QA | UC-03, UC-07, UC-09, UC-11, UC-04, UC-06, UC-20, UC-14, UC-10, UC-08, UC-18, UC-16, UC-17, UC-19 | 1.2.2, 1.3.2, 1.4.2, 1.3.1, 1.4.1, 1.6.1, 1.5.1, 1.3.3, 1.5.2, 1.3.4, 1.3.5, 1.4.4, 1.3.6, 1.4.5, 1.8.2 | UI-03, UI-07, UI-16, BE-01, BE-02, BE-05, BE-06, BE-07, BE-08, BE-09, BE-11, BE-13, BE-15, REP-01, REP-02, REP-04, REP-05, REP-07, REP-10, LIFE-01, LIFE-03, LIFE-05, LIFE-06, LIFE-07, LIFE-09 | AT-N05: Repeat concurrent booking, entry, exit, refund and retry cases; records remain consistent. | Planned |
-| NFR6 — Security | Affected users / technical leads / QA | UC-01, UC-13, UC-04, UC-06, UC-12, UC-11 | 1.1.1, 1.5.3, 1.3.1, 1.4.3, 1.5.2, 1.8.2 | AUTH-01, AUTH-02, AUTH-04, AUTH-06, UI-05, BE-02, BE-03, BE-12, BE-14, REP-03 | AT-N06: Review encrypted transmission, sensitive storage, logs, authentication and vulnerability checks. | Planned |
-| NFR7 — Payment Security | Affected users / technical leads / QA | UC-04, UC-07, UC-11, UC-20, UC-17, UC-19 | 1.3.1, 1.3.2, 1.5.2, 1.3.5, 1.3.6, 1.4.5, 1.8.2 | UI-04, BE-02, BE-07, REP-04, LIFE-03, LIFE-06, LIFE-07 | AT-N07: Inspect storage and logs for full card numbers or security codes; verify tokenized requests. | Planned |
-| NFR8 — Usability | Affected users / technical leads / QA | UC-02, UC-03, UC-04, UC-06, UC-07, UC-08, UC-15, UC-16, UC-17, UC-18, UC-19 | 1.2.1, 1.2.2, 1.3.1, 1.3.2, 1.3.3, 1.6.2, 1.5.2, 1.8.2 | UI-01, UI-02, UI-03, UI-04, UI-05, UI-07, UI-08, UI-09, UI-15, REP-08, LIFE-08 | AT-N08: Run representative driver tasks with proposed users; record usability issues and review fixes. | Planned |
-| NFR9 — Administrative Usability | Affected users / technical leads / QA | UC-13, UC-09, UC-10, UC-12, UC-11, UC-20, UC-14, UC-18, UC-16, UC-19 | 1.5.3, 1.4.2, 1.5.1, 1.4.3, 1.5.2, 1.5.4, 1.4.5, 1.8.2 | AUTH-03, UI-10, UI-11, UI-12, UI-13, UI-14, UI-16, REP-01, REP-02, REP-03, REP-04, REP-05, REP-06, REP-07, REP-10, LIFE-02, LIFE-09 | AT-N09: Run operator facility, pricing, finance, equipment and administration tasks by role. | Planned |
-| NFR10 — Mobile Compatibility | Affected users / technical leads / QA | UC-02, UC-04, UC-06, UC-05, UC-15, UC-16, UC-17, UC-18, UC-19 | 1.2.1, 1.3.1, 1.2.3, 1.6.2, 1.8.2 | UI-01, UI-02, UI-05, UI-06, UI-15, BE-10, LIFE-08 | AT-N10: Check approved mobile devices and OS versions with GPS, QR display and notifications. | Planned |
-| NFR11 — Web Compatibility | Affected users / technical leads / QA | UC-13, UC-09 | 1.5.3, 1.4.2, 1.8.2 | AUTH-03, UI-10, UI-11, UI-14 | AT-N11: Check approved modern browsers for portal layout, access and core functions. | Planned |
-| NFR12 — Integration | Affected users / technical leads / QA | UC-01, UC-02, UC-05, UC-04, UC-06, UC-09, UC-20, UC-15, UC-17, UC-18, UC-16, UC-19 | 1.1.1, 1.2.1, 1.2.3, 1.3.1, 1.4.1, 1.4.2, 1.6.2, 1.4.5, 1.3.5, 1.4.4, 1.8.2, 1.8.1 | AUTH-02, UI-01, UI-06, BE-02, BE-04, BE-06, BE-10, REP-09, LIFE-03, LIFE-04, LIFE-07, LIFE-08 | AT-N12: Test provider and equipment connections, failure responses, retries and recovery. | Planned |
-| NFR13 — Auditability | Affected users / technical leads / QA | UC-13, UC-12, UC-11, UC-10, UC-16, UC-19, UC-20 | 1.5.3, 1.4.3, 1.5.2, 1.5.4, 1.4.5, 1.8.2 | AUTH-05, UI-13, UI-14, BE-12, BE-16, REP-06, LIFE-02, LIFE-09 | AT-N13: Check override, permission, policy and reconciliation logs; deny unauthorized edits. | Planned |
-| NFR14 — Scalability | Affected users / technical leads / QA | UC-03, UC-04, UC-20, UC-11 | 1.2.2, 1.5.2, 1.8.2, 1.8.1 | BE-15, REP-05 | AT-N14: Run the agreed scale scenario; review design for additional facilities and devices. | Planned |
-| NFR15 — Maintainability | Affected users / technical leads / QA | UC-09, UC-10, UC-14, UC-16, UC-19 | 1.4.2, 1.5.1, 1.6.1, 1.5.4, 1.8.2 | UI-10, UI-12, BE-08, BE-11, LIFE-02 | AT-N15: Change a supported policy or facility setting without rebuilding the platform; test rollback. | Planned |
-| NFR16 — Privacy | Affected users / technical leads / QA | UC-01, UC-02, UC-05, UC-08, UC-11 | 1.1.1, 1.2.1, 1.2.3, 1.3.3, 1.5.2, 1.8.2 | AUTH-01, UI-01, UI-06, UI-08, BE-13, BE-14, REP-03, REP-08 | AT-N16: Test denied GPS permission, restricted personal data access and approved retention policy. | Planned |
-| NFR17 — Reliability | Affected users / technical leads / QA | UC-09, UC-11, UC-03, UC-04, UC-06, UC-20, UC-07, UC-14, UC-15, UC-16, UC-17, UC-18, UC-19 | 1.4.2, 1.2.2, 1.3.1, 1.4.1, 1.3.2, 1.6.1, 1.6.2, 1.4.5, 1.3.4, 1.3.5, 1.4.4, 1.3.6, 1.8.2, 1.8.1 | UI-16, BE-01, BE-02, BE-03, BE-04, BE-05, BE-06, BE-07, BE-08, BE-09, BE-10, BE-15, REP-09, LIFE-01, LIFE-03, LIFE-04, LIFE-05, LIFE-06, LIFE-07, LIFE-08 | AT-N17: Simulate provider outage; preserve confirmed transaction and session records. | Planned |
-| NFR18 — Availability | Affected users / technical leads / QA | Cross-system | 1.8.2, 1.8.1 | Cross-system QA (1.8.2) | AT-N18: Measure supported-period availability against 99.99% target; review monitoring and outage logs. | Planned |
-| NFR19 — Accessibility | Affected users / technical leads / QA | UC-02, UC-03, UC-09, UC-15 | 1.2.1, 1.2.2, 1.4.2, 1.6.2, 1.8.2 | UI-01, UI-02, UI-03, UI-10, UI-11, UI-15 | AT-N19: Check keyboard access where applicable, screen reader labels, readable content and agreed accessibility criteria. | Planned |
-| NFR20 — Recovery | Affected users / technical leads / QA | UC-09, UC-11, UC-03, UC-04, UC-06, UC-20, UC-14, UC-16, UC-17, UC-18 | 1.4.2, 1.2.2, 1.3.1, 1.4.1, 1.6.1, 1.5.2, 1.4.5, 1.3.4, 1.3.5, 1.4.4, 1.8.2, 1.8.1 | UI-16, BE-01, BE-02, BE-05, BE-06, BE-09, BE-15, REP-04, REP-09, LIFE-01, LIFE-03, LIFE-04, LIFE-05, LIFE-07, LIFE-09 | AT-N20: Simulate outages and repeated events; restore and reconcile without losing verified records. | Planned |
-| NFR21 — Performance | Affected users / technical leads / QA | UC-02, UC-03, UC-04, UC-20 | 1.2.1, 1.2.2, 1.3.1, 1.8.2, 1.8.1 | UI-01, BE-01, BE-02, BE-15 | AT-N21: Run the 1,000 concurrent search and 10,000 checkout attempt tests from Section 8.2.3. | Planned |
+### Product information
+
+- **B01. ParkMobile - Parking integrations:** https://parkmobile.io/parking-providers/integrations
+- **B02. PayByPhone - Reservation parking FAQs:** https://support.paybyphone.com/hc/en-001/articles/44058151082641-Reservation-Parking-FAQs
+- **B03. SpotHero - How SpotHero Works:** https://spothero.com/faq
+- **B04. ParkWhiz - Extending a parking stay:** https://help.parkwhiz.com/support/solutions/articles/60001010474-i-need-to-stay-longer-how-do-i-extend-my-parking-
+- **B05. Passport - Platform:** https://www.passportinc.com/product/platform/
+
+### Standards and provider information
+
+- **B06. W3C - WCAG 2.2:** https://www.w3.org/TR/WCAG22/
+- **B07. PCI Security Standards Council - PCI DSS:** https://www.pcisecuritystandards.org/standards/pci-dss/
+- **B08. Stripe - PCI compliance:** https://stripe.com/guides/pci-compliance
+- **B09. Stripe - Refunds:** https://docs.stripe.com/refunds
+- **B10. Stripe - Idempotent requests:** https://docs.stripe.com/api/idempotent_requests
+- **B11. Apple - User Notifications:** https://developer.apple.com/documentation/usernotifications
+- **B12. Google - Firebase Cloud Messaging:** https://firebase.google.com/docs/cloud-messaging
+
+## Appendix C — Supporting Project Postmortem
+
+[Open the FBI Virtual Case File project postmortem](docs/Adetutu_Post_Mortem.docx). I used it as background for the lessons and recommendations in Section 11.

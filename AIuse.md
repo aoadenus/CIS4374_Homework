@@ -1,94 +1,74 @@
 # AI Use Documentation
 
 - Project: Smart Parking Platform
-- Course: CIS 4374 - Project Management
-- Document Version: 1.6
-- Date: October 11, 2026
-- AI Tool: ChatGPT (OpenAI)
+- Course: CIS 4374 - Information Systems Project Management
+- SRS Version: 2.0
+- Date: December 3, 2026
 
-## 1. What Tool Was Used and What It Was Used For
+## 1. Version 1.6 - Resource and Cost Planning
 
-ChatGPT (OpenAI) was used to assist with reviewing and planning the Resource Allocation and Cost Management section of the Smart Parking Platform project. I used it to review my SRS and prepare Version 1.6 Markdown document while keeping my original work.
+**Tool used:** ChatGPT.
 
-I used ChatGPT to help organize the responsibilities of our six project team members into a RACI matrix, review a bottom-up labor cost estimate, compare non-labor expenses, and understand how to establish an Earned Value Management (EVM) baseline.
+**Prompts I used:**
 
-I also used it to compare its suggested cost estimates against the estimates I had already developed in Section 9.3. The purpose was to check the calculations, identify missing assumptions, and make sure the financial planning remained consistent with the existing project scope and schedule.
+- Help me set up a RACI matrix for the six roles working on the mobile app, backend APIs, Stripe payments and IoT integration.
+- Help me build a bottom-up labor estimate and a separate non-labor budget for hosting, API usage and contingency.
+- Help me establish a BAC and planned value by milestone, then explain useful SPI and CPI thresholds.
+- "Compare 9.3."
 
-I used ChatGPT to review my SRS Version 1.5 and identify sections that needed to be updated for Homework 6. The assignment required us to update our existing work instead of adding another chapter.
+**Why I used AI:** I wanted help checking the resource and cost sections and updating my existing SRS for the assignment without starting over.
 
-ChatGPT helped me check the team roles, risk register, communication plan, project schedule, and cost plan for inconsistencies. I also used it to prepare ethe revised portions of the Version 1.6  document.
+**What I kept or changed:** I kept the six roles and my estimates of 940 labor hours, $58,400 in labor, $4,000 in non-labor costs and a 12% contingency reserve of $7,488. I did not use ChatGPT's alternative estimate of 1,620 hours and $96,400 in labor or its $14,000 non-labor estimate. I used its feedback to clarify the RACI matrix, communication paths, risk owners and EVM approach. The Version 1.6 funding total was $69,888.
 
-## 2. Prompts Used
+## 2. Versions 1.9-2.0 - Expanding the Project
 
-### Prompt 1 — RACI, Cost Estimation, and EVM Planning
+**Tools used:** ChatGPT for project review and prompt development; Google Gemini for the wireframe image.
 
-"I'm working on a project for a software team building a driver mobile app. There are 6 roles on the team, and we're delivering the mobile app, the backend APIs, Stripe tokenization for payments, and an IoT hardware integration. Can you help me set up a RACI matrix for this?"
+**Prompts I used:**
 
-"Next, can you help me put together a bottom-up cost estimate for the team's labor? I also need a separate budget for the non-labor costs like cloud hosting, API usage tiers, and a contingency reserve."
+- Review my SRS and point out the project sections that still need improvement. Build on my existing work.
+- Check whether my parking process covers the full lifecycle, from checkout and payment to entry, extensions, cancellations, refunds, no-shows, overstays and exit.
+- Help me check whether the team and its responsibilities still fit the expanded project.
+- Help me create a prompt for a simple driver app and operator dashboard wireframe.
+- Review competitor claims and functional requirements for accuracy and consistency.
 
-"Last thing: I need to set up an EVM baseline to track this project. Can you help me figure out the BAC, the cumulative planned value at each milestone, and what SPI and CPI thresholds I should use to tell if we're on track or falling behind?"
+**Why I used AI:** As the project grew, I wanted to connect the requirements, people, schedule and costs instead of treating each assignment as a separate document.
 
-### Prompt 2 — Team Roles
+**What I kept or changed:** I kept the original Smart Parking Platform concept and expanded its coverage to include the full parking lifecycle. The final SRS has 20 use cases, a 57-story backlog and a nine-person core team. I reviewed suggested changes and kept the project decisions that fit my scope.
 
-I provided the following team information:
+### Graphics developed with the expanded project
 
-| Team Member | Project Role |
-|---|---|
-| Alice Morgan | Project Manager |
-| Bob Carter | Lead Solutions Architect |
-| Carol Reed | Senior Backend Developer |
-| Dan Brooks | Lead Mobile Developer |
-| Frank Ellis | Hardware & IoT Integration Specialist |
-| Grace Bennett | QA & Security Engineer |
+| Figure | Tool(s) | Prompt or request | Graphic retained |
+|---|---|---|---|
+| 1. Application wireframe | ChatGPT, Google Gemini | Create a conceptual wireframe using the SRS features, with two driver app screens and an operator dashboard. | Gemini generated a concept image for the driver app and operator portal. I kept it as a high-level visual, not a detailed prototype. [File: `images/system_concept_wireframe.jpg`](images/system_concept_wireframe.jpg) |
+| 2. System architecture | ChatGPT, Mermaid | Diagram how the driver app and operator portal connect to a shared backend and database, plus the outside services. | Shows the mobile app, web portal, backend, database, Stripe, mapping, notifications and garage equipment. |
+| 3a-3b. Parking lifecycle | ChatGPT, Mermaid | Map the main parking process and its exceptions, including payment, capacity, entry, extensions, overstays and verified departure. | Figure 3a covers search, reservation holds, payment, confirmation, cancellation and no-shows. Figure 3b covers entry, active sessions, extensions, overstays and departure. |
+| 4. Work Breakdown Structure | ChatGPT, Mermaid | Turn my three-level WBS into a readable diagram without losing the work-package structure. | Shows nine major areas and 29 work packages, including the estimates for 21 feature-related work packages. |
+| 5. Feature dependencies | ChatGPT, Mermaid | Show the main feature dependencies from my WBS, use cases and schedule. | Shows why reservation and payment precede QR entry, and why compatible garage equipment is needed to verify entry and occupancy. |
 
-I also provided their primary responsibilities and the existing Smart Parking Platform SRS, Version 1.5, for project context.
+## 3. Version 2.1 - Final Review and Visual Plan
 
-### Prompt 3 — Cost Estimate Comparison
+**Tools used:** ChatGPT for review and recommendations; Python and Matplotlib for charts.
 
-"compare 9.3:"
+**Prompts I used (summarized):**
 
-I then provided my existing Section 9.3, including the resource estimation methodology, labor cost breakdown, non-labor infrastructure expenses, and contingency reserve calculations.
+- Review Sections 6.3 through the appendixes for mismatches in estimates, dependencies, schedule, backlog, risks, quality, costs, governance and closure.
+- Review the SRS graphics for readability and recommend which to keep, revise, replace or remove.
+- Combine the review into a practical revision plan, with each change's location and reason.
+- Prepare graphic specifications that use the same project data as the SRS.
 
-### Prompt 4
+**Why I used AI:** I wanted one consistent final version rather than separate sections that disagreed about dates, story totals, roles or costs. I also wanted the graphics to explain the project more clearly.
 
-I uploaded my existing Smart Parking Platform SRS (Version 1.5) for review.
+**What I kept or changed:** I used the review to reconcile the schedule, backlog, risk and quality sections, resource allocations, budget and closure approach. I kept my requirements, story IDs, team assignments and project scope. The final budget uses $98,400 in labor, $4,000 in non-labor costs and a $12,288 contingency reserve, for a total of $114,688.
 
-"Perform a full audit of my SRS, identify every necessary correction, and prepare an updated Version 1.6 while preserving my original writing"
+### Graphics refined for the final SRS
 
-## 3. What I Kept vs. What I Changed
+| Figure | Tool(s) | Prompt or request | Graphic retained |
+|---|---|---|---|
+| 6. Project Gantt chart | ChatGPT-assisted chart generation, Python/Matplotlib | Plot the 29 work packages, leads, dates, six sprint windows and eight milestones. Account for weekends and the November 26-27 holidays. | Replaced the earlier Gantt graphic with a chart showing the schedule, overlapping work and milestones. [File: `images/project_gantt.png`](images/project_gantt.png) |
+| 13. Risk probability and impact matrix | ChatGPT-assisted chart generation, Python/Matplotlib | Visualize the project's 1-to-5 probability and impact scores using the risk bands in my register. | Shows Low (1-4), Medium (5-9), High (10-16) and Critical (17-25). [File: `images/risk_matrix.png`](images/risk_matrix.png) |
+| 14. Organizational structure | ChatGPT, Mermaid | Arrange the sponsor, Project Manager, Product Owner, technical leads and development teams in an organizational chart. | Shows the reporting and team structure without repeating the resource table. |
+| 15. Planned Value curve | ChatGPT-assisted chart generation, Python/Matplotlib | Plot cumulative planned value across six sprints from the cost baseline; keep contingency separate. | Reaches the $102,400 baseline by the end of Sprint 6 and excludes the $12,288 contingency reserve. [File: `images/planned_value.png`](images/planned_value.png) |
+| 16. Stakeholder Power-Interest Grid | ChatGPT-assisted chart generation, Python/Matplotlib | Place the stakeholders in a Power-Interest Grid using the classifications in Section 10.1. | Shows how stakeholder influence and interest guide communication. [File: `images/stakeholder_power_interest_grid.png`](images/stakeholder_power_interest_grid.png) |
 
-### RACI Matrix
-
-I used ChatGPT's suggested RACI structure as a starting point for organizing responsibilities. The matrix helped distinguish who would perform the work, who would be accountable, and who needed to be consulted or informed. I kept the six roles already defined in my project rather than adding another team member.
-
-### Labor Cost Estimates
-
-ChatGPT initially suggested a labor estimate of $96,400 based on 1,620 hours. I did not adopt those numbers because my existing resource plan used different assumptions.
-
-I kept my original estimate of 940 labor hours and $58,400, distributed across the six team members. ChatGPT helped compare the two estimates and identify areas where the allocation of work should be justified more clearly.
-
-### Non-Labor Costs and Contingency
-
-ChatGPT initially suggested $14,000 in non-labor costs and a $2,100 contingency reserve. I retained my existing infrastructure and external-service estimate of $4,000, along with a 12% contingency reserve of $7,488, calculated from the total direct project costs.
-
-This maintained the original proposed project funding amount of $69,888.
-
-### Earned Value Management
-
-I used ChatGPT to review the concepts of Budget at Completion (BAC), Planned Value (PV), Schedule Performance Index (SPI), and Cost Performance Index (CPI).
-
-ChatGPT provided example milestone allocations and suggested performance thresholds. I treated these as recommendations rather than final project measurements. I retained the five milestones and dates already established in the SRS and identified the need to connect planned value to the actual work-package budget before finalizing the EVM baseline.
-
-### Existing SRS Sections
-
-I kept my existing functional and non-functional requirements, 15 use cases, three-level WBS, story points, and task dependencies. I did not want to rewrite sections that were already completed.
-
-Section 8 originally used five team members, while Section 9 included six. ChatGPT identified the inconsistency and suggested updating the communication plan to match the six members assigned in my resource plan.
-
-The communication paths were updated from 10 to 15 using the formula N(N − 1) / 2.
-
-ChatGPT helped align the risk owners with the six team members assigned in Section 9. I kept the existing risks, probability and impact scores, and response strategies.
-
-ChatGPT identified differences between the milestone dates in Section 6 and the 12-week cost plan in Section 9. I kept my existing project schedule and changed the milestone wording where needed to distinguish planned completion dates from work that has actually been completed.
-
-ChatGPT helped correct the section headings and update the document version from 1.5 to 1.6. I limited the revisions to the existing project document instead of adding a new chapter.
+I used GitHub Copilot to help organize my repository, give the images more descriptive filenames, update their references in the SRS and structure the files for final submission.
